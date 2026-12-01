@@ -80,22 +80,12 @@ The main landing page featuring STAYIO branding, navigation, property discovery 
 <img width="959" height="563" alt="Screenshot 2026-12-02 002005" src="https://github.com/user-attachments/assets/fbde0322-97b3-48ed-a253-67f514c0728b" />
 <img width="959" height="563" alt="Screenshot 2026-12-02 001941" src="https://github.com/user-attachments/assets/79f4ef79-e0e3-47bf-b00e-e24b0e60e973" />
 
-
-<p align="center">
-  <img src="screenshots/homepage.png" width="100%" alt="STAYIO Homepage"/>
-</p>
-
 ### 2. Accommodation Discovery
 
 Property listings with search, filtering, sorting and pagination.
 
 <img width="959" height="564" alt="Screenshot 2026-12-02 002157" src="https://github.com/user-attachments/assets/dab34e46-1ff0-4282-be78-579546070774" />
 <img width="959" height="562" alt="Screenshot 2026-12-02 002221" src="https://github.com/user-attachments/assets/d2a0231c-15bf-4323-87d3-cd40812f6be8" />
-
-
-<p align="center">
-  <img src="screenshots/discovery.png" width="100%" alt="Accommodation Discovery"/>
-</p>
 
 ### 3. Property Details
 
@@ -106,19 +96,11 @@ Detailed accommodation information, image gallery, pricing, location and custome
 <img width="959" height="562" alt="Screenshot 2026-12-02 002730" src="https://github.com/user-attachments/assets/2224a73b-d99b-4df9-bfaa-b11998f5ce9b" />
 <img width="959" height="563" alt="Screenshot 2026-12-02 002740" src="https://github.com/user-attachments/assets/c8183fb8-d9d1-4a2e-8ba2-3b0b6ea036a0" />
 
-<p align="center">
-  <img src="screenshots/property-details.png" width="100%" alt="Property Details"/>
-</p>
-
 ### 4. SmartMatch Recommendations
 
 Preference-based property recommendations using weighted matching logic.
 
 <img width="959" height="564" alt="Screenshot 2026-12-02 002949" src="https://github.com/user-attachments/assets/1dc2e305-bd3a-4193-a5d2-05716cccd9d9" />
-
-<p align="center">
-  <img src="screenshots/smartmatch.png" width="100%" alt="SmartMatch Recommendations"/>
-</p>
 
 ### 5. StayCompare
 
@@ -126,10 +108,6 @@ Side-by-side comparison of shortlisted accommodation options.
 
 <img width="959" height="563" alt="Screenshot 2026-12-02 003100" src="https://github.com/user-attachments/assets/b700e4a4-e205-4266-9c4f-c5f84435fdf9" />
 <img width="959" height="565" alt="Screenshot 2026-12-02 003109" src="https://github.com/user-attachments/assets/b363b808-d32e-4e57-a87b-4c4f0a2c4272" />
-
-<p align="center">
-  <img src="screenshots/staycompare.png" width="100%" alt="StayCompare"/>
-</p>
 
 ### 6. Reservation Management
 
@@ -149,10 +127,6 @@ Personalized collection of saved accommodation.
 
 <img width="959" height="562" alt="Screenshot 2026-12-02 003926" src="https://github.com/user-attachments/assets/bb7067a8-2969-4013-9d76-ad905b6418bb" />
 
-<p align="center">
-  <img src="screenshots/wishlist.png" width="100%" alt="Wishlist"/>
-</p>
-
 ### 8. Host Management
 
 <img width="950" height="563" alt="Screenshot 2026-12-02 004023" src="https://github.com/user-attachments/assets/3475d269-7fe4-4116-aa7f-61e664136320" />
@@ -160,10 +134,6 @@ Personalized collection of saved accommodation.
 <img width="959" height="560" alt="Screenshot 2026-12-02 004036" src="https://github.com/user-attachments/assets/60bbd764-b629-4de4-88f9-721ac8991a85" />
 <img width="959" height="563" alt="Screenshot 2026-12-02 003609" src="https://github.com/user-attachments/assets/81f281f0-3d03-40c4-b57f-af9d2af31e9b" />
 <img width="959" height="562" alt="Screenshot 2026-12-02 003622" src="https://github.com/user-attachments/assets/424e26dc-8574-41bc-9fad-e56b71768982" />
-
-<p align="center">
-  <img src="screenshots/host-management.png" width="100%" alt="Host Management"/>
-</p>
 
 ---
 
