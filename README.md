@@ -748,9 +748,6 @@ Potential areas for further development include:
 This project is licensed under the MIT License.
 
 ---
-
-<div align="center">
-
 # STAYIO
 
 **Discover better stays. Create better journeys.**
