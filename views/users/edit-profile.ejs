@@ -1,0 +1,336 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+    .edit-profile-page {
+        min-height: 80vh;
+        background: #F3EEE3;
+        padding: 45px 15px 70px;
+        color: #111111;
+    }
+
+    .edit-profile-wrapper {
+        max-width: 680px;
+        margin: 0 auto;
+    }
+
+    .edit-profile-heading {
+        margin-bottom: 28px;
+    }
+
+    .edit-profile-heading h1 {
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(2rem, 4vw, 2.6rem);
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .edit-profile-heading p {
+        color: #777168;
+    }
+
+    .edit-profile-card {
+        background: #fffdf8;
+        border: 1px solid #e8dfd1;
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 12px 35px rgba(17,17,17,.05);
+    }
+
+    .edit-avatar {
+        width: 75px;
+        height: 75px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #111111;
+        color: #D9541E;
+        border-radius: 20px;
+        font-family: "Manrope", sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 18px;
+    }
+
+    .edit-profile-card label {
+        font-size: .88rem;
+        font-weight: 800;
+        margin-bottom: 9px;
+    }
+
+    .edit-profile-card .form-control {
+        min-height: 49px;
+        border: 1px solid #ded7ca;
+        border-radius: 10px;
+        padding: 12px 15px;
+        background: #ffffff;
+        color: #111111;
+    }
+
+    .edit-profile-card .form-control:focus {
+        border-color: #D9541E;
+        box-shadow: 0 0 0 3px rgba(217,84,30,.10);
+    }
+
+    .input-hint {
+        color: #888074;
+        font-size: .78rem;
+        margin-top: 7px;
+    }
+
+    .edit-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .save-profile-btn {
+        background: #D9541E;
+        border: 1px solid #D9541E;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 30px;
+        font-weight: 800;
+        transition: .2s ease;
+    }
+
+    .save-profile-btn:hover {
+        background: #111111;
+        border-color: #111111;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .cancel-profile-btn {
+        background: transparent;
+        border: 1px solid #ded7ca;
+        color: #514A40;
+        padding: 12px 24px;
+        border-radius: 30px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+    .cancel-profile-btn:hover {
+        background: #F3EEE3;
+        color: #111111;
+    }
+
+    .profile-info-note {
+        background: #F3EEE3;
+        border-radius: 12px;
+        padding: 16px;
+        margin-top: 25px;
+        color: #777168;
+        font-size: .85rem;
+    }
+
+    .profile-info-note i {
+        color: #D9541E;
+    }
+
+    @media(max-width: 576px) {
+        .edit-profile-card {
+            padding: 23px 18px;
+        }
+
+        .edit-actions {
+            flex-direction: column;
+        }
+
+        .edit-actions button,
+        .edit-actions a {
+            text-align: center;
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="edit-profile-page">
+
+    <div class="edit-profile-wrapper">
+
+        <!-- HEADING -->
+
+        <div class="edit-profile-heading">
+
+            <span class="small fw-bold text-uppercase"
+                  style="color:#D9541E;letter-spacing:2px;">
+                ACCOUNT SETTINGS
+            </span>
+
+            <h1>Edit Your Profile</h1>
+
+            <p>
+                Keep your STAYIO account information up to date.
+            </p>
+
+        </div>
+
+        <!-- EDIT FORM -->
+
+        <div class="edit-profile-card">
+
+            <div class="edit-avatar" id="profileAvatar">
+                <%= user.username.charAt(0).toUpperCase() %>
+            </div>
+
+            <h4 class="fw-bold mb-1" id="profilePreview">
+                <%= user.username %>
+            </h4>
+
+            <p class="text-muted small mb-4">
+                STAYIO Member
+            </p>
+
+            <form action="/profile?_method=PATCH"
+                  method="POST"
+                  id="editProfileForm">
+
+                <!-- USERNAME -->
+
+                <div class="mb-4">
+
+                    <label for="username">
+                        <i class="fa-solid fa-user me-2"
+                           style="color:#D9541E;"></i>
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="username"
+                        name="username"
+                        value="<%= user.username %>"
+                        minlength="3"
+                        maxlength="30"
+                        required
+                        autocomplete="username"
+                        placeholder="Enter your username"
+                    >
+
+                    <div class="input-hint">
+                        Your username must contain between 3 and 30 characters.
+                    </div>
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="mb-3">
+
+                    <label for="email">
+                        <i class="fa-solid fa-envelope me-2"
+                           style="color:#D9541E;"></i>
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        name="email"
+                        value="<%= user.email %>"
+                        required
+                        autocomplete="email"
+                        placeholder="Enter your email address"
+                    >
+
+                    <div class="input-hint">
+                        Your email address must be unique across STAYIO accounts.
+                    </div>
+
+                </div>
+
+                <!-- INFORMATION -->
+
+                <div class="profile-info-note">
+
+                    <i class="fa-solid fa-shield-halved me-2"></i>
+
+                    Your account password and existing reservations will remain
+                    unchanged when you update your profile.
+
+                </div>
+
+                <!-- ACTIONS -->
+
+                <div class="edit-actions">
+
+                    <button type="submit" class="save-profile-btn">
+                        <i class="fa-solid fa-floppy-disk me-2"></i>
+                        Save Changes
+                    </button>
+
+                    <a href="/profile" class="cancel-profile-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const usernameInput = document.getElementById("username");
+    const avatar = document.getElementById("profileAvatar");
+    const preview = document.getElementById("profilePreview");
+    const form = document.getElementById("editProfileForm");
+
+    // LIVE USERNAME PREVIEW
+
+    usernameInput.addEventListener("input", function () {
+
+        const username = this.value.trim();
+
+        preview.textContent = username || "Your Name";
+
+        avatar.textContent = username
+            ? username.charAt(0).toUpperCase()
+            : "?";
+
+    });
+
+    // BASIC FORM VALIDATION
+
+    form.addEventListener("submit", function (event) {
+
+        const username = usernameInput.value.trim();
+        const email = document.getElementById("email").value.trim();
+
+        if (username.length < 3 || username.length > 30) {
+
+            event.preventDefault();
+
+            alert("Username must contain between 3 and 30 characters.");
+
+            usernameInput.focus();
+
+            return;
+        }
+
+        if (!email) {
+
+            event.preventDefault();
+
+            alert("Please enter your email address.");
+
+            return;
+        }
+
+        usernameInput.value = username;
+        document.getElementById("email").value = email;
+
+    });
+
+});
+</script>

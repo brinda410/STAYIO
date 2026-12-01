@@ -1,0 +1,615 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+    .smartmatch-page {
+        max-width: 1250px;
+        margin: 35px auto 80px;
+        padding: 0 22px;
+        color: #111111;
+    }
+
+    .smartmatch-hero {
+        background: #E9E0D1;
+        border-radius: 22px;
+        padding: 55px 45px;
+        margin-bottom: 35px;
+    }
+
+    .smartmatch-eyebrow {
+        color: #D9541E;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+    }
+
+    .smartmatch-hero h1 {
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(34px, 5vw, 55px);
+        font-weight: 800;
+        letter-spacing: -2px;
+        margin-bottom: 15px;
+    }
+
+    .smartmatch-hero p {
+        max-width: 620px;
+        color: #625C53;
+        font-size: 16px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .smartmatch-layout {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 30px;
+        align-items: start;
+    }
+
+    .smartmatch-form {
+        background: #FFFFFF;
+        border: 1px solid #E5DED3;
+        border-radius: 18px;
+        padding: 25px;
+        position: sticky;
+        top: 25px;
+    }
+
+    .smartmatch-form h2 {
+        font-size: 21px;
+        font-weight: 800;
+        margin-bottom: 7px;
+    }
+
+    .form-intro {
+        color: #77716A;
+        font-size: 13px;
+        margin-bottom: 25px;
+        line-height: 1.6;
+    }
+
+    .smartmatch-form label {
+        display: block;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .5px;
+        margin-bottom: 8px;
+    }
+
+    .smartmatch-form .form-control,
+    .smartmatch-form .form-select {
+        border: 1px solid #DDD5C9;
+        border-radius: 10px;
+        padding: 12px;
+        font-size: 14px;
+        margin-bottom: 19px;
+        background-color: #FCFAF6;
+        color: #111111;
+    }
+
+    .smartmatch-form .form-control:focus,
+    .smartmatch-form .form-select:focus {
+        border-color: #D9541E;
+        box-shadow: 0 0 0 3px rgba(217, 84, 30, .10);
+    }
+
+    .smartmatch-submit {
+        width: 100%;
+        border: none;
+        background: #D9541E;
+        color: #FFFFFF;
+        padding: 14px;
+        border-radius: 11px;
+        font-size: 14px;
+        font-weight: 800;
+        transition: .2s;
+    }
+
+    .smartmatch-submit:hover {
+        background: #B94316;
+        transform: translateY(-2px);
+    }
+
+    .smartmatch-results {
+        min-width: 0;
+    }
+
+    .results-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .results-heading h2 {
+        font-size: 25px;
+        font-weight: 800;
+        margin: 0 0 5px;
+    }
+
+    .results-heading p {
+        color: #77716A;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .results-count {
+        background: #F3EEE3;
+        color: #D9541E;
+        padding: 9px 14px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .recommendation-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .recommendation-card {
+        border: 1px solid #E7E0D6;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #FFFFFF;
+        transition: .25s;
+    }
+
+    .recommendation-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(17, 17, 17, .08);
+    }
+
+    .recommendation-image {
+        height: 205px;
+        position: relative;
+        overflow: hidden;
+        background: #E9E0D1;
+    }
+
+    .recommendation-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .4s;
+    }
+
+    .recommendation-card:hover .recommendation-image img {
+        transform: scale(1.05);
+    }
+
+    .match-badge {
+        position: absolute;
+        top: 13px;
+        right: 13px;
+        background: #FFFFFF;
+        color: #D9541E;
+        padding: 8px 12px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 900;
+        box-shadow: 0 3px 12px rgba(0,0,0,.12);
+    }
+
+    .recommendation-content {
+        padding: 19px;
+    }
+
+    .recommendation-content h3 {
+        font-size: 17px;
+        font-weight: 800;
+        margin: 0 0 8px;
+    }
+
+    .recommendation-content h3 a {
+        color: #111111;
+        text-decoration: none;
+    }
+
+    .recommendation-content h3 a:hover {
+        color: #D9541E;
+    }
+
+    .recommendation-location {
+        color: #77716A;
+        font-size: 12px;
+        margin-bottom: 13px;
+    }
+
+    .match-reasons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 17px;
+    }
+
+    .match-reason {
+        background: #F3EEE3;
+        color: #554B3F;
+        padding: 6px 9px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .recommendation-footer {
+        border-top: 1px solid #EEE8DE;
+        padding-top: 13px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .recommendation-price {
+        font-size: 17px;
+        font-weight: 900;
+    }
+
+    .recommendation-price small {
+        font-size: 11px;
+        color: #77716A;
+        font-weight: 500;
+    }
+
+    .view-stay-btn {
+        background: #111111;
+        color: #FFFFFF;
+        text-decoration: none;
+        padding: 9px 13px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 800;
+        transition: .2s;
+    }
+
+    .view-stay-btn:hover {
+        background: #D9541E;
+        color: #FFFFFF;
+    }
+
+    .empty-recommendations {
+        border: 1px dashed #D8CFC1;
+        border-radius: 18px;
+        padding: 55px 25px;
+        text-align: center;
+        background: #FCFAF6;
+    }
+
+    .empty-recommendations i {
+        font-size: 38px;
+        color: #D9541E;
+        margin-bottom: 17px;
+    }
+
+    .empty-recommendations h3 {
+        font-weight: 800;
+        font-size: 21px;
+    }
+
+    .empty-recommendations p {
+        color: #77716A;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .empty-recommendations a {
+        display: inline-block;
+        background: #111111;
+        color: #FFFFFF;
+        text-decoration: none;
+        padding: 11px 18px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 800;
+        margin-top: 10px;
+    }
+
+    .smartmatch-note {
+        margin-top: 22px;
+        color: #827A70;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    @media(max-width: 900px) {
+        .smartmatch-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .smartmatch-form {
+            position: static;
+        }
+    }
+
+    @media(max-width: 600px) {
+        .smartmatch-page {
+            padding: 0 15px;
+        }
+
+        .smartmatch-hero {
+            padding: 35px 24px;
+        }
+
+        .recommendation-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .results-heading {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="smartmatch-page">
+
+    <section class="smartmatch-hero">
+        <div class="smartmatch-eyebrow">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            STAYIO SMARTMATCH
+        </div>
+
+        <h1>Find your kind of stay.</h1>
+
+        <p>
+            Tell us what you are looking for. SmartMatch analyses
+            your preferences and ranks properties to help you
+            discover a stay that fits your style and budget.
+        </p>
+    </section>
+
+    <div class="smartmatch-layout">
+
+        <!-- PREFERENCES FORM -->
+        <aside class="smartmatch-form">
+
+            <h2>Your preferences</h2>
+
+            <p class="form-intro">
+                Choose what matters to you. You can leave any
+                preference blank.
+            </p>
+
+            <form action="/smart-match" method="POST">
+
+                <label for="location">
+                    DESTINATION
+                </label>
+
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    class="form-control"
+                    placeholder="e.g. Goa, Bengaluru, Manali"
+                    maxlength="100"
+                    value="<%= preferences.location || '' %>"
+                >
+
+                <label for="category">
+                    EXPERIENCE
+                </label>
+
+                <select
+                    id="category"
+                    name="category"
+                    class="form-select"
+                >
+                    <option value="">Any experience</option>
+
+                    <% categories.forEach(category => { %>
+                        <option
+                            value="<%= category %>"
+                            <%= preferences.category === category ? "selected" : "" %>
+                        >
+                            <%= category %>
+                        </option>
+                    <% }) %>
+                </select>
+
+                <label for="propertyType">
+                    PROPERTY TYPE
+                </label>
+
+                <select
+                    id="propertyType"
+                    name="propertyType"
+                    class="form-select"
+                >
+                    <option value="">Any property type</option>
+
+                    <% propertyTypes.forEach(type => { %>
+                        <option
+                            value="<%= type %>"
+                            <%= preferences.propertyType === type ? "selected" : "" %>
+                        >
+                            <%= type %>
+                        </option>
+                    <% }) %>
+                </select>
+
+                <label for="budget">
+                    MAXIMUM NIGHTLY BUDGET (₹)
+                </label>
+
+                <input
+                    type="number"
+                    id="budget"
+                    name="budget"
+                    class="form-control"
+                    placeholder="e.g. 5000"
+                    min="0"
+                    step="1"
+                    value="<%= preferences.budget ?? '' %>"
+                >
+
+                <button
+                    type="submit"
+                    class="smartmatch-submit"
+                >
+                    <i class="fa-solid fa-wand-magic-sparkles me-2"></i>
+                    Find My Perfect Stay
+                </button>
+
+            </form>
+
+            <div class="smartmatch-note">
+                SmartMatch uses a weighted preference-matching
+                algorithm. Recommendations are based on your
+                selected criteria and available listings.
+            </div>
+
+        </aside>
+
+        <!-- RECOMMENDATION RESULTS -->
+        <section class="smartmatch-results">
+
+            <div class="results-heading">
+
+                <div>
+                    <h2>
+                        <% if (recommendations !== null) { %>
+                            Your matches
+                        <% } else { %>
+                            Discover your next stay
+                        <% } %>
+                    </h2>
+
+                    <p>
+                        <% if (recommendations !== null) { %>
+                            Properties ranked according to your preferences.
+                        <% } else { %>
+                            Your personalised recommendations will appear here.
+                        <% } %>
+                    </p>
+                </div>
+
+                <% if (recommendations !== null) { %>
+                    <span class="results-count">
+                        <%= recommendations.length %> MATCHES
+                    </span>
+                <% } %>
+
+            </div>
+
+            <% if (recommendations === null) { %>
+
+                <div class="empty-recommendations">
+
+                    <i class="fa-solid fa-compass"></i>
+
+                    <h3>Your next favourite stay awaits.</h3>
+
+                    <p>
+                        Select your destination, preferred experience
+                        and budget to discover matching properties.
+                    </p>
+
+                </div>
+
+            <% } else if (recommendations.length === 0) { %>
+
+                <div class="empty-recommendations">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <h3>No matching stays found.</h3>
+
+                    <p>
+                        Try changing your preferences or increasing
+                        your budget to discover more properties.
+                    </p>
+
+                    <a href="/listings">
+                        Explore All Stays
+                    </a>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="recommendation-grid">
+
+                    <% recommendations.forEach(listing => { %>
+
+                        <article class="recommendation-card">
+
+                            <div class="recommendation-image">
+
+                                <img
+                                    src="<%= listing.images && listing.images.length > 0 ? listing.images[0].url : listing.image?.url || 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6' %>"
+                                    alt="<%= listing.title %>"
+                                    loading="lazy"
+                                    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1564013799919-ab600027ffc6';"
+                                >
+
+                                <span class="match-badge">
+                                    <i class="fa-solid fa-sparkles me-1"></i>
+                                    <%= listing.matchScore %>% Match
+                                </span>
+
+                            </div>
+
+                            <div class="recommendation-content">
+
+                                <h3>
+                                    <a href="/listings/<%= listing._id %>">
+                                        <%= listing.title %>
+                                    </a>
+                                </h3>
+
+                                <div class="recommendation-location">
+                                    <i class="fa-solid fa-location-dot me-1"></i>
+                                    <%= listing.location %>, <%= listing.country %>
+                                </div>
+
+                                <div class="match-reasons">
+
+                                    <% listing.matchReasons.forEach(reason => { %>
+
+                                        <span class="match-reason">
+                                            <i class="fa-solid fa-check me-1"></i>
+                                            <%= reason %>
+                                        </span>
+
+                                    <% }) %>
+
+                                </div>
+
+                                <div class="recommendation-footer">
+
+                                    <div class="recommendation-price">
+                                        ₹<%= Number(listing.price).toLocaleString("en-IN") %>
+                                        <small>/ night</small>
+                                    </div>
+
+                                    <a
+                                        href="/listings/<%= listing._id %>"
+                                        class="view-stay-btn"
+                                    >
+                                        View Stay
+                                        <i class="fa-solid fa-arrow-right ms-1"></i>
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    <% }) %>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+    </div>
+
+</div>

@@ -1,0 +1,103 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="row justify-content-center mt-5 mb-5">
+
+    <div class="col-md-6 col-lg-5">
+
+        <div class="card shadow-sm border-0"
+             style="background-color: #fff; border-radius: 15px;">
+
+            <div class="card-body p-4 p-md-5">
+
+                <h2 class="text-center mb-2"
+                    style="color: #111111; font-weight: 700;">
+                    Join STAYIO
+                </h2>
+
+                <p class="text-center text-muted mb-4">
+                    Create your account and discover your next stay.
+                </p>
+
+                <form action="/signup" method="POST">
+
+                    <div class="mb-3">
+
+                        <label for="username" class="form-label">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="username"
+                            name="username"
+                            placeholder="Choose a username"
+                            minlength="3"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="email" class="form-label">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label for="password" class="form-label">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            minlength="8"
+                            required
+                        >
+
+                        <small class="text-muted">
+                            Minimum 8 characters.
+                        </small>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn w-100"
+                        style="background-color: #D9541E; color: white;">
+                        Create Account
+                    </button>
+
+                </form>
+
+                <p class="text-center mt-4 mb-0">
+                    Already have an account?
+                    <a href="/login"
+                    style="color: #D9541E; font-weight: 600;">
+                        Login
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

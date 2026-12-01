@@ -1,0 +1,80 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="row justify-content-center mt-5 mb-5">
+
+    <div class="col-md-6 col-lg-5">
+
+        <div class="card shadow-sm border-0"
+             style="background-color: #fff; border-radius: 15px;">
+
+            <div class="card-body p-4 p-md-5">
+
+                <h2 class="text-center mb-2"
+                    style="color: #111111; font-weight: 700;">
+                    Welcome Back
+                </h2>
+
+                <p class="text-center text-muted mb-4">
+                    Login to continue exploring STAYIO.
+                </p>
+
+                <form action="/login" method="POST">
+
+                    <div class="mb-3">
+
+                        <label for="username" class="form-label">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label for="password" class="form-label">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            class="form-control"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn w-100"
+                        style="background-color: #D9541E; color: white;">
+                        Login
+                    </button>
+
+                </form>
+
+                <p class="text-center mt-4 mb-0">
+                    Don't have an account?
+                    <a href="/signup"
+                        style="color: #D9541E; font-weight: 600;">
+                        Sign Up
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

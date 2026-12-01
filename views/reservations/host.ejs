@@ -1,0 +1,902 @@
+<% layout("/layouts/boilerplate") %>
+
+<%
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const allReservations = reservations || [];
+
+    const upcomingCount = allReservations.filter(r =>
+        r.status === "Confirmed" &&
+        new Date(r.checkIn) >= today
+    ).length;
+
+    const completedCount = allReservations.filter(r =>
+        r.status === "Completed"
+    ).length;
+
+    const pendingCount = allReservations.filter(r =>
+        r.status === "Pending"
+    ).length;
+
+    const cancellationCount = allReservations.filter(r =>
+        r.status === "Cancellation Requested"
+    ).length;
+%>
+
+<style>
+    .host-page {
+        background: #F3EEE3;
+        min-height: 80vh;
+        padding: 45px 0 70px;
+        color: #111;
+    }
+
+    .host-heading h1 {
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 800;
+    }
+
+    .host-heading p {
+        color: #777168;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin: 30px 0;
+    }
+
+    .stat-card {
+        background: #fffdf8;
+        padding: 22px;
+        border-radius: 16px;
+        border: 1px solid #e8dfd1;
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(17,17,17,.06);
+    }
+
+    .stat-card span {
+        display: block;
+        color: #777168;
+        font-size: .82rem;
+        margin-bottom: 10px;
+    }
+
+    .stat-card strong {
+        font-size: 1.9rem;
+        font-weight: 800;
+    }
+
+    .stat-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 14px;
+        background: #F3EEE3;
+        color: #D9541E;
+    }
+
+    .reservation-section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin: 38px 0 20px;
+    }
+
+    .reservation-section-heading h2 {
+        font-family: "Manrope", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-bottom: 22px;
+    }
+
+    .filter-btn {
+        border: 1px solid #ded7ca;
+        background: #fffdf8;
+        color: #555047;
+        padding: 9px 16px;
+        border-radius: 30px;
+        font-size: .83rem;
+        font-weight: 700;
+        transition: .2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+        background: #111;
+        border-color: #111;
+        color: white;
+    }
+
+    .reservation-card {
+        background: #fffdf8;
+        border: 1px solid #e8dfd1;
+        border-radius: 18px;
+        padding: 24px;
+        margin-bottom: 22px;
+        box-shadow: 0 8px 25px rgba(17,17,17,.04);
+        transition: box-shadow .2s ease;
+    }
+
+    .reservation-card:hover {
+        box-shadow: 0 12px 30px rgba(17,17,17,.08);
+    }
+
+    .property-image {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        border-radius: 13px;
+    }
+
+    .reservation-card h3 {
+        font-family: "Manrope", sans-serif;
+        font-weight: 800;
+        font-size: 1.25rem;
+    }
+
+    .muted {
+        color: #777168;
+        font-size: .9rem;
+    }
+
+    .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 18px;
+    }
+
+    .detail-box {
+        background: #F3EEE3;
+        padding: 13px;
+        border-radius: 10px;
+    }
+
+    .detail-box span {
+        display: block;
+        font-size: .7rem;
+        color: #777168;
+        text-transform: uppercase;
+        letter-spacing: .6px;
+        margin-bottom: 5px;
+    }
+
+    .detail-box strong {
+        font-size: .94rem;
+        overflow-wrap: anywhere;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 7px 13px;
+        border-radius: 30px;
+        font-size: .76rem;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .status-pending {
+        background: #fff0d4;
+        color: #936000;
+    }
+
+    .status-confirmed {
+        background: #dff3e4;
+        color: #236b39;
+    }
+
+    .status-rejected,
+    .status-cancelled {
+        background: #f9e1df;
+        color: #a12f27;
+    }
+
+    .status-completed {
+        background: #e6e8f7;
+        color: #424b91;
+    }
+
+    .status-cancellation-requested {
+        background: #fce7d8;
+        color: #a64b19;
+    }
+
+    .price {
+        color: #D9541E;
+        font-size: 1.4rem;
+        font-weight: 800;
+    }
+
+    .host-message {
+        width: 100%;
+        border: 1px solid #ded7ca;
+        border-radius: 9px;
+        padding: 12px;
+        background: white;
+    }
+
+    .host-message:focus {
+        outline: none;
+        border-color: #D9541E;
+        box-shadow: 0 0 0 3px rgba(217,84,30,.1);
+    }
+
+    .action-btn {
+        border: none;
+        border-radius: 9px;
+        padding: 11px 17px;
+        font-weight: 700;
+        transition: .2s ease;
+    }
+
+    .btn-confirm {
+        background: #111;
+        color: white;
+    }
+
+    .btn-confirm:hover {
+        background: #333;
+        color: white;
+    }
+
+    .btn-reject {
+        background: #f2dfd9;
+        color: #a12f27;
+    }
+
+    .btn-reject:hover {
+        background: #a12f27;
+        color: white;
+    }
+
+    .btn-cancel {
+        background: #D9541E;
+        color: white;
+    }
+
+    .btn-cancel:hover {
+        background: #b94316;
+        color: white;
+    }
+
+    .empty-state {
+        background: #fffdf8;
+        padding: 65px 20px;
+        text-align: center;
+        border-radius: 18px;
+        border: 1px solid #e8dfd1;
+    }
+
+    .empty-state i {
+        font-size: 3rem;
+        color: #D9541E;
+        margin-bottom: 18px;
+    }
+
+    .no-filter-results {
+        display: none;
+        background: #fffdf8;
+        padding: 45px 20px;
+        text-align: center;
+        border-radius: 18px;
+        border: 1px solid #e8dfd1;
+    }
+
+    .no-filter-results i {
+        font-size: 2.5rem;
+        color: #D9541E;
+        margin-bottom: 15px;
+    }
+
+    .upcoming-label {
+        display: inline-block;
+        background: #e8f2e6;
+        color: #386b3b;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: .72rem;
+        font-weight: 800;
+        margin-top: 7px;
+    }
+
+    .reservation-count {
+        color: #777168;
+        font-size: .85rem;
+        font-weight: 600;
+    }
+
+    @media(max-width: 768px) {
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .property-image {
+            margin-bottom: 18px;
+        }
+
+        .reservation-card {
+            padding: 18px;
+        }
+    }
+
+    @media(max-width: 420px) {
+        .stats-grid {
+            gap: 9px;
+        }
+
+        .stat-card {
+            padding: 15px;
+        }
+
+        .stat-card strong {
+            font-size: 1.5rem;
+        }
+
+        .filter-bar {
+            gap: 7px;
+        }
+
+        .filter-btn {
+            padding: 8px 12px;
+            font-size: .77rem;
+        }
+
+        .detail-grid {
+            gap: 8px;
+        }
+
+        .detail-box {
+            padding: 10px;
+        }
+
+        .reservation-card {
+            padding: 14px;
+        }
+    }
+</style>
+
+<div class="host-page">
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="host-heading">
+            <span class="small fw-bold text-uppercase"
+                  style="color:#D9541E;letter-spacing:2px;">
+                HOST DASHBOARD
+            </span>
+
+            <h1>Reservation Manager</h1>
+
+            <p>
+                Manage guest requests and reservations for your properties.
+            </p>
+        </div>
+
+        <!-- STATISTICS -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <span>Total Reservations</span>
+                <strong><%= stats.total %></strong>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <span>Pending Requests</span>
+                <strong><%= stats.pending %></strong>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-house-circle-check"></i>
+                </div>
+
+                <span>Confirmed Stays</span>
+                <strong><%= stats.confirmed %></strong>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                </div>
+
+                <span>Cancellation Requests</span>
+                <strong><%= stats.cancellationRequests %></strong>
+            </div>
+
+        </div>
+
+        <!-- RESERVATION MANAGEMENT -->
+
+        <div class="reservation-section-heading">
+
+            <div>
+                <h2>Your Reservations</h2>
+                <span class="reservation-count">
+                    <%= allReservations.length %> reservation(s)
+                </span>
+            </div>
+
+            <a href="/listings/new"
+               class="btn btn-dark rounded-pill px-4">
+                <i class="fa-solid fa-plus me-2"></i>
+                Add Property
+            </a>
+
+        </div>
+
+        <% if (!reservations || reservations.length === 0) { %>
+
+            <div class="empty-state">
+                <i class="fa-regular fa-calendar-check"></i>
+
+                <h3 class="fw-bold">No reservation requests yet</h3>
+
+                <p class="text-muted">
+                    When guests request your properties, their reservations will appear here.
+                </p>
+
+                <a href="/listings/new"
+                   class="btn btn-dark rounded-pill px-4 mt-3">
+                    <i class="fa-solid fa-plus me-2"></i>
+                    Add a Property
+                </a>
+            </div>
+
+        <% } else { %>
+
+            <!-- FILTERS -->
+
+            <div class="filter-bar">
+
+                <button class="filter-btn active"
+                        type="button"
+                        data-filter="all">
+                    All
+                </button>
+
+                <button class="filter-btn"
+                        type="button"
+                        data-filter="Pending">
+                    Pending
+                    (<%= pendingCount %>)
+                </button>
+
+                <button class="filter-btn"
+                        type="button"
+                        data-filter="Confirmed">
+                    Confirmed
+                </button>
+
+                <button class="filter-btn"
+                        type="button"
+                        data-filter="Cancellation Requested">
+                    Cancellation Requests
+                    (<%= cancellationCount %>)
+                </button>
+
+                <button class="filter-btn"
+                        type="button"
+                        data-filter="Completed">
+                    Completed
+                    (<%= completedCount %>)
+                </button>
+
+                <button class="filter-btn"
+                        type="button"
+                        data-filter="Rejected">
+                    Rejected
+                </button>
+
+                <button class="filter-btn"
+                        type="button"
+                        data-filter="Cancelled">
+                    Cancelled
+                </button>
+
+            </div>
+
+            <!-- RESERVATION CARDS -->
+
+            <div id="hostReservationList">
+
+                <% reservations.forEach(reservation => { %>
+
+                    <%
+                        const isUpcoming =
+                            reservation.status === "Confirmed" &&
+                            new Date(reservation.checkIn) >= today;
+                    %>
+
+                    <div class="reservation-card"
+                         data-status="<%= reservation.status %>"
+                         data-upcoming="<%= isUpcoming ? 'true' : 'false' %>">
+
+                        <div class="row">
+
+                            <!-- PROPERTY IMAGE -->
+
+                            <div class="col-md-4">
+
+                                <% if (reservation.listing) { %>
+
+                                    <img
+                                        src="<%= reservation.listing.images && reservation.listing.images.length
+                                            ? reservation.listing.images[0].url
+                                            : (reservation.listing.image ? reservation.listing.image.url : '') %>"
+                                        alt="<%= reservation.listing.title %>"
+                                        class="property-image"
+                                    >
+
+                                <% } else { %>
+
+                                    <div class="property-image d-flex justify-content-center align-items-center"
+                                         style="background:#eee9df;">
+                                        Property unavailable
+                                    </div>
+
+                                <% } %>
+
+                            </div>
+
+                            <!-- DETAILS -->
+
+                            <div class="col-md-8">
+
+                                <div class="d-flex justify-content-between flex-wrap gap-2">
+
+                                    <div>
+
+                                        <h3>
+                                            <%= reservation.listing
+                                                ? reservation.listing.title
+                                                : "Property unavailable" %>
+                                        </h3>
+
+                                        <% if (reservation.listing) { %>
+
+                                            <p class="muted">
+                                                <i class="fa-solid fa-location-dot me-1"></i>
+                                                <%= reservation.listing.location %>,
+                                                <%= reservation.listing.country %>
+                                            </p>
+
+                                        <% } %>
+
+                                        <% if (isUpcoming) { %>
+                                            <span class="upcoming-label">
+                                                <i class="fa-solid fa-calendar-check me-1"></i>
+                                                Upcoming Stay
+                                            </span>
+                                        <% } %>
+
+                                    </div>
+
+                                    <span class="status-badge status-<%= reservation.status.toLowerCase().replace(/\s+/g, '-') %>">
+                                        <%= reservation.status %>
+                                    </span>
+
+                                </div>
+
+                                <p class="muted mt-2">
+                                    Reservation #
+                                    <%= reservation._id.toString().slice(-8).toUpperCase() %>
+                                </p>
+
+                                <!-- RESERVATION DETAILS -->
+
+                                <div class="detail-grid">
+
+                                    <div class="detail-box">
+                                        <span>Guest</span>
+                                        <strong>
+                                            <%= reservation.guest
+                                                ? reservation.guest.username
+                                                : "Guest unavailable" %>
+                                        </strong>
+                                    </div>
+
+                                    <div class="detail-box">
+                                        <span>Guest Email</span>
+                                        <strong>
+                                            <%= reservation.guest
+                                                ? reservation.guest.email
+                                                : "Unavailable" %>
+                                        </strong>
+                                    </div>
+
+                                    <div class="detail-box">
+                                        <span>Guests</span>
+                                        <strong><%= reservation.guests %></strong>
+                                    </div>
+
+                                    <div class="detail-box">
+                                        <span>Total Nights</span>
+                                        <strong><%= reservation.totalNights %></strong>
+                                    </div>
+
+                                    <div class="detail-box">
+                                        <span>Check-in</span>
+                                        <strong>
+                                            <%= new Date(reservation.checkIn).toLocaleDateString("en-IN", {
+                                                day: "numeric",
+                                                month: "short",
+                                                year: "numeric",
+                                                timeZone: "UTC"
+                                            }) %>
+                                        </strong>
+                                    </div>
+
+                                    <div class="detail-box">
+                                        <span>Check-out</span>
+                                        <strong>
+                                            <%= new Date(reservation.checkOut).toLocaleDateString("en-IN", {
+                                                day: "numeric",
+                                                month: "short",
+                                                year: "numeric",
+                                                timeZone: "UTC"
+                                            }) %>
+                                        </strong>
+                                    </div>
+
+                                    <div class="detail-box">
+                                        <span>Price per Night</span>
+                                        <strong>
+                                            ₹<%= Number(reservation.pricePerNight).toLocaleString("en-IN") %>
+                                        </strong>
+                                    </div>
+
+                                    <div class="detail-box">
+                                        <span>Requested On</span>
+                                        <strong>
+                                            <%= new Date(reservation.createdAt).toLocaleDateString("en-IN") %>
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+                                <!-- PRICE -->
+
+                                <div class="mt-3">
+                                    <span class="muted">
+                                        Estimated reservation value
+                                    </span>
+
+                                    <div class="price">
+                                        ₹<%= Number(reservation.totalPrice).toLocaleString("en-IN") %>
+                                    </div>
+
+                                    <small class="text-muted">
+                                        No payment has been collected through STAYIO.
+                                    </small>
+                                </div>
+
+                                <!-- GUEST MESSAGE -->
+
+                                <% if (reservation.guestMessage) { %>
+
+                                    <div class="alert alert-light mt-3">
+                                        <strong>Message from guest</strong>
+
+                                        <p class="mb-0 mt-1">
+                                            <%= reservation.guestMessage %>
+                                        </p>
+                                    </div>
+
+                                <% } %>
+
+                                <!-- CANCELLATION REASON -->
+
+                                <% if (reservation.cancellationReason) { %>
+
+                                    <div class="alert alert-warning mt-3">
+                                        <strong>Cancellation reason</strong>
+
+                                        <p class="mb-0 mt-1">
+                                            <%= reservation.cancellationReason %>
+                                        </p>
+                                    </div>
+
+                                <% } %>
+
+                                <!-- HOST MESSAGE -->
+
+                                <% if (reservation.hostMessage) { %>
+
+                                    <div class="alert alert-info mt-3">
+                                        <strong>Your previous message</strong>
+
+                                        <p class="mb-0 mt-1">
+                                            <%= reservation.hostMessage %>
+                                        </p>
+                                    </div>
+
+                                <% } %>
+
+                                <!-- HOST ACTIONS -->
+
+                                <% if (
+                                    reservation.status === "Pending" ||
+                                    reservation.status === "Cancellation Requested"
+                                ) { %>
+
+                                    <form
+                                        action="/reservations/<%= reservation._id %>/host-action?_method=PATCH"
+                                        method="POST"
+                                        class="mt-4"
+                                    >
+
+                                        <label class="form-label fw-bold">
+                                            Message to guest (optional)
+                                        </label>
+
+                                        <textarea
+                                            name="hostMessage"
+                                            class="host-message"
+                                            rows="2"
+                                            maxlength="500"
+                                            placeholder="Write a message to your guest..."
+                                        ></textarea>
+
+                                        <div class="d-flex flex-wrap gap-2 mt-3">
+
+                                            <% if (reservation.status === "Pending") { %>
+
+                                                <button
+                                                    type="submit"
+                                                    name="action"
+                                                    value="confirm"
+                                                    class="action-btn btn-confirm"
+                                                >
+                                                    <i class="fa-solid fa-check me-1"></i>
+                                                    Confirm Reservation
+                                                </button>
+
+                                                <button
+                                                    type="submit"
+                                                    name="action"
+                                                    value="reject"
+                                                    class="action-btn btn-reject"
+                                                    onclick="return confirm('Are you sure you want to reject this request?')"
+                                                >
+                                                    <i class="fa-solid fa-xmark me-1"></i>
+                                                    Reject Request
+                                                </button>
+
+                                            <% } %>
+
+                                            <% if (reservation.status === "Cancellation Requested") { %>
+
+                                                <button
+                                                    type="submit"
+                                                    name="action"
+                                                    value="approve-cancellation"
+                                                    class="action-btn btn-cancel"
+                                                    onclick="return confirm('Approve this cancellation?')"
+                                                >
+                                                    <i class="fa-solid fa-check me-1"></i>
+                                                    Approve Cancellation
+                                                </button>
+
+                                                <button
+                                                    type="submit"
+                                                    name="action"
+                                                    value="deny-cancellation"
+                                                    class="action-btn btn-confirm"
+                                                >
+                                                    Deny Cancellation
+                                                </button>
+
+                                            <% } %>
+
+                                        </div>
+
+                                    </form>
+
+                                <% } %>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                <% }) %>
+
+            </div>
+
+            <!-- NO FILTER RESULTS -->
+
+            <div class="no-filter-results" id="noFilterResults">
+
+                <i class="fa-solid fa-filter-circle-xmark"></i>
+
+                <h4 class="fw-bold">No reservations found</h4>
+
+                <p class="text-muted mb-0">
+                    There are no reservations in this category.
+                </p>
+
+            </div>
+
+        <% } %>
+
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const reservationCards = document.querySelectorAll(".reservation-card");
+        const noResults = document.getElementById("noFilterResults");
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                const selectedFilter = this.dataset.filter;
+                let visibleCount = 0;
+
+                filterButtons.forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                this.classList.add("active");
+
+                reservationCards.forEach(card => {
+
+                    const status = card.dataset.status;
+
+                    const matches =
+                        selectedFilter === "all" ||
+                        status === selectedFilter;
+
+                    card.style.display = matches ? "" : "none";
+
+                    if (matches) {
+                        visibleCount++;
+                    }
+
+                });
+
+                if (noResults) {
+                    noResults.style.display =
+                        visibleCount === 0 ? "block" : "none";
+                }
+
+            });
+
+        });
+
+    });
+</script>

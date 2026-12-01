@@ -1,0 +1,616 @@
+<nav class="navbar navbar-expand-lg stayio-navbar">
+    <div class="container-fluid px-lg-4">
+
+        <!-- STAYIO BRAND -->
+        <a class="navbar-brand stayio-brand" href="/">
+            <span class="stayio-brand-icon">
+                <i class="fa-solid fa-earth-asia"></i>
+            </span>
+
+            <span class="stayio-brand-text">
+                STAY<span>IO</span>
+                <small>FIND YOUR SOMEWHERE</small>
+            </span>
+        </a>
+
+        <!-- MOBILE TOGGLE -->
+        <button
+            class="navbar-toggler stayio-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#stayioNavbar"
+            aria-controls="stayioNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- NAVIGATION -->
+        <div class="collapse navbar-collapse" id="stayioNavbar">
+
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/listings">Explore Stays</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/smart-match">
+                        <i class="fa-solid fa-wand-magic-sparkles me-1"></i>
+                        SmartMatch
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link staycompare-nav-link" href="/compare">
+                        <i class="fa-solid fa-scale-balanced me-1"></i>
+                        StayCompare
+                        <span class="staycompare-counter" id="navbarCompareCount">0</span>
+                    </a>
+                </li>
+
+                <% if (currentUser) { %>
+
+                    <!-- USER DROPDOWN -->
+                    <li class="nav-item dropdown">
+
+                        <a
+                            class="nav-link dropdown-toggle"
+                            href="#"
+                            id="stayioAccountDropdown"
+                            role="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                        >
+                            <i class="fa-regular fa-user me-1"></i>
+                            My STAYIO
+                        </a>
+
+                        <ul
+                            class="dropdown-menu stayio-dropdown"
+                            aria-labelledby="stayioAccountDropdown"
+                        >
+
+                            <li>
+                                <h6 class="dropdown-header">YOUR ACCOUNT</h6>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="/profile">
+                                    <i class="fa-solid fa-user-circle"></i>
+                                    My Profile
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="/profile/edit">
+                                    <i class="fa-solid fa-user-pen"></i>
+                                    Edit Profile
+                                </a>
+                            </li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li>
+                                <h6 class="dropdown-header">YOUR TRAVEL SPACE</h6>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="/reservations">
+                                    <i class="fa-solid fa-calendar-check"></i>
+                                    My Reservations
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="/wishlist">
+                                    <i class="fa-regular fa-heart"></i>
+                                    My Wishlist
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="/recently-viewed">
+                                    <i class="fa-solid fa-clock-rotate-left"></i>
+                                    Recently Viewed
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="/compare">
+                                    <i class="fa-solid fa-scale-balanced"></i>
+                                    StayCompare
+                                </a>
+                            </li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li>
+                                <h6 class="dropdown-header">HOST SPACE</h6>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="/reservations/host">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                    Host Reservations
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="/listings/new">
+                                    <i class="fa-solid fa-house-circle-check"></i>
+                                    Add a Property
+                                </a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+                <% } %>
+
+            </ul>
+
+            <!-- RIGHT SIDE ACTIONS -->
+            <div class="stayio-nav-actions">
+
+                <% if (currentUser) { %>
+
+                    <!-- NOTIFICATION BELL -->
+                    <a
+                        href="/notifications"
+                        class="stayio-notification-btn"
+                        aria-label="Notifications"
+                        title="Notifications"
+                    >
+                        <i class="fa-regular fa-bell"></i>
+
+                        <% if (unreadNotificationCount > 0) { %>
+                            <span class="stayio-notification-badge">
+                                <%= unreadNotificationCount > 99
+                                    ? "99+"
+                                    : unreadNotificationCount %>
+                            </span>
+                        <% } %>
+                    </a>
+
+                    <span class="stayio-welcome">
+                        <i class="fa-solid fa-circle-user"></i>
+                        Hi, <%= currentUser.username %>
+                    </span>
+
+                    <form action="/logout" method="POST" class="stayio-logout-form">
+                        <button type="submit" class="stayio-logout-btn">
+                            Logout
+                            <i class="fa-solid fa-arrow-right-from-bracket ms-1"></i>
+                        </button>
+                    </form>
+
+                <% } else { %>
+
+                    <a href="/login" class="stayio-login-btn">
+                        Log In
+                    </a>
+
+                    <a href="/signup" class="stayio-signup-btn">
+                        Get Started
+                        <i class="fa-solid fa-arrow-right ms-1"></i>
+                    </a>
+
+                <% } %>
+
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+
+<style>
+
+    /* ========================================
+       STAYIO NAVBAR
+    ======================================== */
+
+    .stayio-navbar {
+        min-height: 82px;
+        padding: 12px 0;
+        background: #F3EEE3;
+        border-bottom: 1px solid #E5DDCF;
+        position: relative;
+        z-index: 1000;
+    }
+
+    /* BRAND */
+
+    .stayio-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-right: 25px;
+        text-decoration: none;
+    }
+
+    .stayio-brand-icon {
+        width: 43px;
+        height: 43px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #111111;
+        color: #D9541E;
+        border-radius: 13px;
+        font-size: 22px;
+        transition: .3s ease;
+    }
+
+    .stayio-brand:hover .stayio-brand-icon {
+        transform: rotate(-12deg);
+        background: #D9541E;
+        color: #FFFFFF;
+    }
+
+    .stayio-brand-text {
+        display: flex;
+        flex-direction: column;
+        color: #111111;
+        font-family: 'Manrope', sans-serif;
+        font-size: 27px;
+        font-weight: 900;
+        letter-spacing: -1.6px;
+        line-height: 1;
+    }
+
+    .stayio-brand-text > span {
+        color: #D9541E;
+    }
+
+    .stayio-brand-text small {
+        margin-top: 5px;
+        color: #81786C;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 1.6px;
+    }
+
+    /* NAV LINKS */
+
+    .stayio-navbar .navbar-nav {
+        align-items: center;
+        gap: 5px;
+    }
+
+    .stayio-navbar .nav-link {
+        position: relative;
+        padding: 11px 12px !important;
+        color: #514A40;
+        font-size: 13px;
+        font-weight: 700;
+        transition: .2s ease;
+    }
+
+    .stayio-navbar .nav-link:hover,
+    .stayio-navbar .nav-link:focus {
+        color: #D9541E;
+    }
+
+    .stayio-navbar .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 4px;
+        height: 2px;
+        background: #D9541E;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .2s ease;
+    }
+
+    .stayio-navbar .nav-link:hover::after {
+        transform: scaleX(1);
+    }
+
+    /* COMPARE COUNTER */
+
+    .staycompare-nav-link {
+        white-space: nowrap;
+    }
+
+    .staycompare-counter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 19px;
+        height: 19px;
+        padding: 0 5px;
+        margin-left: 3px;
+        background: #D9541E;
+        color: #FFFFFF;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 800;
+        vertical-align: middle;
+    }
+
+    /* DROPDOWN */
+
+    .stayio-dropdown {
+        min-width: 230px;
+        padding: 10px;
+        margin-top: 12px !important;
+        background: #FAF7F0;
+        border: 1px solid #E5DDCF;
+        border-radius: 13px;
+        box-shadow: 0 12px 30px rgba(17,17,17,.10);
+    }
+
+    .stayio-dropdown .dropdown-header {
+        padding: 9px 12px;
+        color: #D9541E;
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 1.4px;
+    }
+
+    .stayio-dropdown .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 10px 12px;
+        color: #514A40;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        transition: .2s ease;
+    }
+
+    .stayio-dropdown .dropdown-item i {
+        width: 17px;
+        color: #D9541E;
+        text-align: center;
+    }
+
+    .stayio-dropdown .dropdown-item:hover {
+        background: #F3EEE3;
+        color: #D9541E;
+    }
+
+    .stayio-dropdown .dropdown-divider {
+        border-color: #E5DDCF;
+    }
+
+    /* NOTIFICATION BUTTON */
+
+    .stayio-notification-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 41px;
+        height: 41px;
+        flex-shrink: 0;
+        background: #FAF7F0;
+        border: 1px solid #E5DDCF;
+        border-radius: 50%;
+        color: #111111;
+        font-size: 17px;
+        text-decoration: none;
+        transition: .25s ease;
+    }
+
+    .stayio-notification-btn:hover {
+        background: #111111;
+        border-color: #111111;
+        color: #FFFFFF;
+        transform: translateY(-2px);
+    }
+
+    .stayio-notification-badge {
+        position: absolute;
+        top: -5px;
+        right: -6px;
+        min-width: 19px;
+        height: 19px;
+        padding: 0 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #D9541E;
+        border: 2px solid #F3EEE3;
+        border-radius: 20px;
+        color: #FFFFFF;
+        font-size: 9px;
+        font-weight: 900;
+        line-height: 1;
+    }
+
+    /* RIGHT SIDE */
+
+    .stayio-nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+    }
+
+    .stayio-welcome {
+        color: #514A40;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .stayio-welcome i {
+        color: #D9541E;
+        margin-right: 4px;
+    }
+
+    .stayio-logout-form {
+        margin: 0;
+    }
+
+    .stayio-logout-btn {
+        padding: 10px 16px;
+        background: transparent;
+        border: 1px solid #D8CDBD;
+        border-radius: 25px;
+        color: #514A40;
+        font-size: 12px;
+        font-weight: 800;
+        transition: .2s ease;
+    }
+
+    .stayio-logout-btn:hover {
+        background: #111111;
+        border-color: #111111;
+        color: #FFFFFF;
+    }
+
+    .stayio-login-btn {
+        padding: 10px 17px;
+        color: #111111;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+    .stayio-login-btn:hover {
+        color: #D9541E;
+    }
+
+    .stayio-signup-btn {
+        padding: 11px 19px;
+        background: #D9541E;
+        border: 1px solid #D9541E;
+        border-radius: 25px;
+        color: #FFFFFF;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: .25s ease;
+        white-space: nowrap;
+    }
+
+    .stayio-signup-btn:hover {
+        background: #111111;
+        border-color: #111111;
+        color: #FFFFFF;
+        transform: translateY(-2px);
+    }
+
+    /* MOBILE TOGGLER */
+
+    .stayio-toggler {
+        border: 1px solid #DED5C7;
+        border-radius: 9px;
+        padding: 7px 10px;
+    }
+
+    .stayio-toggler:focus {
+        box-shadow: 0 0 0 3px rgba(217,84,30,.12);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 991px) {
+
+        .stayio-navbar {
+            padding: 11px 0;
+        }
+
+        .stayio-navbar .navbar-nav {
+            align-items: stretch;
+            padding-top: 15px;
+        }
+
+        .stayio-navbar .nav-link {
+            padding: 11px 8px !important;
+        }
+
+        .stayio-navbar .nav-link::after {
+            display: none;
+        }
+
+        .stayio-nav-actions {
+            padding: 15px 8px 5px;
+            border-top: 1px solid #E5DDCF;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .stayio-dropdown {
+            margin-top: 3px !important;
+            box-shadow: none;
+        }
+
+    }
+
+    @media(max-width: 480px) {
+
+        .stayio-brand-icon {
+            width: 39px;
+            height: 39px;
+            font-size: 19px;
+        }
+
+        .stayio-brand-text {
+            font-size: 24px;
+        }
+
+        .stayio-welcome {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const STORAGE_KEY = "stayioCompareIds";
+    const counter = document.getElementById("navbarCompareCount");
+
+    function updateNavbarCompareCount() {
+
+        if (!counter) return;
+
+        try {
+
+            const selectedIds = JSON.parse(
+                sessionStorage.getItem(STORAGE_KEY) || "[]"
+            );
+
+            const count = Array.isArray(selectedIds)
+                ? Math.min(new Set(selectedIds.map(String)).size, 3)
+                : 0;
+
+            counter.textContent = count;
+
+            counter.style.display = count > 0
+                ? "inline-flex"
+                : "none";
+
+        } catch (error) {
+
+            counter.textContent = "0";
+            counter.style.display = "none";
+
+        }
+
+    }
+
+    updateNavbarCompareCount();
+
+    window.addEventListener("pageshow", updateNavbarCompareCount);
+    window.addEventListener("storage", updateNavbarCompareCount);
+
+});
+</script>

@@ -1,0 +1,1712 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+    .discover-page {
+        max-width: 1350px;
+        margin: 12px auto 75px;
+        padding: 0 12px;
+    }
+
+    /* HERO */
+    .discover-hero {
+        padding: 16px 0 30px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #DED5C7;
+    }
+
+    .discover-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #D9541E;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+    }
+
+    .discover-eyebrow::before {
+        content: "";
+        width: 27px;
+        height: 2px;
+        background: #D9541E;
+    }
+
+    .discover-hero h1 {
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(38px, 6vw, 64px);
+        font-weight: 800;
+        letter-spacing: -3px;
+        line-height: 1.1;
+        margin-bottom: 16px;
+    }
+
+    .discover-hero h1 span {
+        color: #D9541E;
+    }
+
+    .discover-hero p {
+        max-width: 570px;
+        color: #777064;
+        font-size: 15px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    .discover-stats {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 20px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #514A40;
+    }
+
+    .discover-stats i {
+        color: #D9541E;
+    }
+
+    /* FILTER PANEL */
+    .discovery-filter-panel {
+        background: #FAF7F0;
+        border: 1px solid #E6DDCF;
+        border-radius: 18px;
+        padding: 25px;
+        margin: 25px 0 35px;
+    }
+
+    .filter-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .filter-heading h3 {
+        font-family: 'Manrope', sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .filter-heading h3 i {
+        color: #D9541E;
+        margin-right: 8px;
+    }
+
+    .clear-filters {
+        color: #D9541E;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .clear-filters:hover {
+        color: #111111;
+    }
+
+    .filter-label {
+        display: block;
+        color: #514A40;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 9px;
+    }
+
+    .filter-input,
+    .filter-select {
+        width: 100%;
+        min-height: 46px;
+        border: 1px solid #DED5C7;
+        border-radius: 9px;
+        padding: 10px 13px;
+        background: #FFFFFF;
+        color: #111111;
+        font-size: 13px;
+        outline: none;
+        transition: border .2s ease, box-shadow .2s ease;
+    }
+
+    .filter-input:focus,
+    .filter-select:focus {
+        border-color: #D9541E;
+        box-shadow: 0 0 0 3px rgba(217,84,30,.10);
+    }
+
+    .filter-input::placeholder {
+        color: #A49A8C;
+    }
+
+    .search-field {
+        position: relative;
+    }
+
+    .search-field i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #D9541E;
+        font-size: 14px;
+    }
+
+    .search-field input {
+        padding-left: 42px;
+    }
+
+    .price-inputs {
+        display: flex;
+        gap: 10px;
+    }
+
+    .filter-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 22px;
+    }
+
+    .apply-filter-btn {
+        min-height: 46px;
+        padding: 0 25px;
+        background: #D9541E;
+        border: 1px solid #D9541E;
+        border-radius: 9px;
+        color: #FFFFFF;
+        font-size: 13px;
+        font-weight: 800;
+        transition: .2s ease;
+    }
+
+    .apply-filter-btn:hover {
+        background: #111111;
+        border-color: #111111;
+    }
+
+    .filter-hint {
+        color: #82796D;
+        font-size: 11px;
+    }
+
+    /* CATEGORIES */
+    .category-section {
+        margin-bottom: 35px;
+    }
+
+    .category-heading {
+        font-family: 'Manrope', sans-serif;
+        font-size: 14px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .category-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .category-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        background: #FAF7F0;
+        border: 1px solid #E6DDCF;
+        border-radius: 30px;
+        color: #514A40;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+    .category-chip:hover,
+    .category-chip.active {
+        background: #D9541E;
+        border-color: #D9541E;
+        color: #FFFFFF;
+    }
+
+    /* PROPERTY SECTION */
+    .property-section {
+        margin-top: 35px;
+    }
+
+    .property-section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .property-section-heading h2 {
+        font-family: 'Manrope', sans-serif;
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: -.8px;
+        margin: 0;
+    }
+
+    .property-section-heading p {
+        color: #82796D;
+        font-size: 13px;
+        margin: 5px 0 0;
+    }
+
+    .stay-count {
+        background: #F8E2D8;
+        color: #B7471B;
+        padding: 8px 15px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    /* SORTING */
+    .results-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .results-text {
+        color: #82796D;
+        font-size: 12px;
+    }
+
+    .results-controls {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .sort-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .sort-wrapper label {
+        color: #514A40;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .sort-select {
+        min-width: 170px;
+        padding: 9px 12px;
+        background: #FAF7F0;
+        border: 1px solid #DED5C7;
+        border-radius: 8px;
+        color: #111111;
+        font-size: 12px;
+        outline: none;
+    }
+
+    /* TAX TOGGLE */
+    .tax-toggle-wrapper {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 12px;
+        background: #FAF7F0;
+        border: 1px solid #E6DDCF;
+        border-radius: 9px;
+    }
+
+    .tax-toggle-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .tax-toggle-text strong {
+        color: #111111;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .tax-toggle-text small {
+        color: #82796D;
+        font-size: 10px;
+    }
+
+    .tax-switch {
+        position: relative;
+        display: inline-block;
+        width: 39px;
+        height: 22px;
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    .tax-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .tax-slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background: #C9C0B3;
+        border-radius: 30px;
+        transition: .25s ease;
+    }
+
+    .tax-slider::before {
+        position: absolute;
+        content: "";
+        width: 16px;
+        height: 16px;
+        left: 3px;
+        top: 3px;
+        background: #FFFFFF;
+        border-radius: 50%;
+        transition: .25s ease;
+    }
+
+    .tax-switch input:checked + .tax-slider {
+        background: #D9541E;
+    }
+
+    .tax-switch input:checked + .tax-slider::before {
+        transform: translateX(17px);
+    }
+
+    /* PROPERTY CARDS */
+    .stay-card {
+        height: 100%;
+        background: #FAF7F0;
+        border: 1px solid #E6DDCF;
+        border-radius: 17px;
+        overflow: hidden;
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .stay-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 15px 35px rgba(17,17,17,.10);
+    }
+
+    .stay-image-wrapper {
+        height: 235px;
+        overflow: hidden;
+        position: relative;
+        background: #E5DCCC;
+    }
+
+    .stay-image-link {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .stay-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .5s ease;
+    }
+
+    .stay-card:hover .stay-image {
+        transform: scale(1.06);
+    }
+
+    .stay-image-label {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: rgba(243,238,227,.95);
+        color: #111111;
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .7px;
+        text-transform: uppercase;
+        pointer-events: none;
+    }
+
+    .featured-label {
+        position: absolute;
+        top: 15px;
+        right: 65px;
+        background: #D9541E;
+        color: white;
+        padding: 7px 11px;
+        border-radius: 30px;
+        font-size: 10px;
+        font-weight: 800;
+        pointer-events: none;
+    }
+
+    /* WISHLIST */
+    .wishlist-card-form {
+        position: absolute;
+        top: 13px;
+        right: 13px;
+        z-index: 5;
+        margin: 0;
+    }
+
+    .wishlist-card-button {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        border-radius: 50%;
+        background: #FFFFFF;
+        color: #D9541E;
+        font-size: 18px;
+        cursor: pointer;
+        box-shadow: 0 3px 12px rgba(0,0,0,.15);
+        transition: .2s ease;
+    }
+
+    .wishlist-card-button:hover {
+        background: #D9541E;
+        color: #FFFFFF;
+        transform: scale(1.1);
+    }
+
+    .stay-card-body {
+        padding: 19px;
+    }
+
+    .stay-card-link {
+        display: block;
+        color: #111111;
+        text-decoration: none;
+    }
+
+    .stay-location {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: #8B8173;
+        font-size: 12px;
+        margin-bottom: 9px;
+    }
+
+    .stay-location i {
+        color: #D9541E;
+    }
+
+    .stay-title {
+        font-family: 'Manrope', sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.4;
+        margin-bottom: 15px;
+        color: #111111;
+    }
+
+    .stay-card-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding-top: 13px;
+        border-top: 1px solid #E8DFD2;
+    }
+
+    .stay-price {
+        font-size: 16px;
+        font-weight: 800;
+        color: #111111;
+    }
+
+    .stay-price small {
+        font-size: 11px;
+        font-weight: 500;
+        color: #82796D;
+    }
+
+    .stay-tax-note {
+        display: block;
+        color: #82796D;
+        font-size: 10px;
+        font-weight: 500;
+        margin-top: 4px;
+    }
+
+    .stay-explore {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #D9541E;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    /* ADD TO COMPARE */
+    .compare-card-action {
+        padding: 0 19px 18px;
+    }
+
+    .add-compare-btn {
+        width: 100%;
+        min-height: 39px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: transparent;
+        border: 1px solid #D9541E;
+        border-radius: 9px;
+        color: #D9541E;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: .2s ease;
+    }
+
+    .add-compare-btn:hover,
+    .add-compare-btn.selected {
+        background: #D9541E;
+        color: #FFFFFF;
+    }
+
+    .add-compare-btn:disabled {
+        opacity: .45;
+        cursor: not-allowed;
+    }
+
+    /* COMPARISON FLOATING BAR */
+    .stayio-compare-bar {
+        position: fixed;
+        z-index: 1050;
+        left: 50%;
+        bottom: 22px;
+        transform: translateX(-50%);
+        width: min(540px, calc(100% - 30px));
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 14px 17px;
+        background: #111111;
+        color: #FFFFFF;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 15px;
+        box-shadow: 0 12px 35px rgba(0,0,0,.25);
+    }
+
+    .stayio-compare-bar.visible {
+        display: flex;
+    }
+
+    .compare-bar-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .compare-bar-icon {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        border-radius: 10px;
+        background: rgba(217,84,30,.18);
+        color: #F07845;
+    }
+
+    .compare-bar-info strong {
+        display: block;
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+    .compare-bar-info small {
+        display: block;
+        color: #C8C1B8;
+        font-size: 11px;
+    }
+
+    .compare-bar-actions {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .compare-now-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 15px;
+        border: none;
+        border-radius: 9px;
+        background: #D9541E;
+        color: #FFFFFF;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .compare-now-btn:hover {
+        background: #FFFFFF;
+        color: #111111;
+    }
+
+    .clear-compare-btn {
+        border: none;
+        background: transparent;
+        color: #C8C1B8;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .clear-compare-btn:hover {
+        color: #FFFFFF;
+    }
+
+    /* EMPTY STATE */
+    .empty-stays {
+        text-align: center;
+        padding: 75px 20px;
+        background: #FAF7F0;
+        border: 1px dashed #D5C8B6;
+        border-radius: 18px;
+    }
+
+    .empty-stays i {
+        font-size: 38px;
+        color: #D9541E;
+        margin-bottom: 20px;
+    }
+
+    .empty-stays h3 {
+        font-family: 'Manrope', sans-serif;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .empty-stays p {
+        color: #82796D;
+        font-size: 14px;
+    }
+
+    .empty-stays a {
+        display: inline-block;
+        background: #D9541E;
+        color: white;
+        padding: 12px 22px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 13px;
+        margin-top: 12px;
+    }
+
+    /* PAGINATION */
+    .stay-pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin-top: 45px;
+        flex-wrap: wrap;
+    }
+
+    .page-link-custom {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 40px;
+        height: 40px;
+        padding: 0 13px;
+        border: 1px solid #E6DDCF;
+        border-radius: 9px;
+        color: #514A40;
+        background: #FAF7F0;
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: .2s ease;
+    }
+
+    .page-link-custom:hover,
+    .page-link-custom.active {
+        background: #D9541E;
+        border-color: #D9541E;
+        color: white;
+    }
+
+    .page-link-custom.disabled {
+        opacity: .4;
+        pointer-events: none;
+    }
+
+    @media(max-width:768px) {
+        .discover-page {
+            margin-top: 8px;
+        }
+
+        .discover-hero {
+            padding: 12px 0 25px;
+        }
+
+        .discover-hero h1 {
+            letter-spacing: -1.8px;
+        }
+
+        .stay-image-wrapper {
+            height: 220px;
+        }
+
+        .discovery-filter-panel {
+            padding: 18px;
+        }
+
+        .results-toolbar {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .results-controls {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .sort-wrapper {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .sort-select {
+            flex: 1;
+        }
+    }
+
+    @media(max-width:480px) {
+        .property-section-heading h2 {
+            font-size: 19px;
+        }
+
+        .stay-count {
+            font-size: 10px;
+            padding: 7px 10px;
+        }
+
+        .filter-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .apply-filter-btn {
+            width: 100%;
+        }
+
+        .filter-hint {
+            text-align: center;
+        }
+
+        .price-inputs {
+            gap: 7px;
+        }
+
+        .results-controls {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .tax-toggle-wrapper {
+            justify-content: space-between;
+        }
+
+        .stayio-compare-bar {
+            bottom: 12px;
+            padding: 11px;
+        }
+
+        .compare-bar-info {
+            gap: 8px;
+        }
+
+        .compare-bar-info strong {
+            font-size: 11px;
+        }
+
+        .compare-bar-info small {
+            font-size: 10px;
+        }
+
+        .compare-now-btn {
+            padding: 10px;
+            font-size: 11px;
+        }
+
+        .clear-compare-btn {
+            display: none;
+        }
+    }
+</style>
+
+<div class="discover-page">
+
+    <section class="discover-hero">
+        <div class="discover-eyebrow">The STAYIO Collection</div>
+
+        <h1>
+            Find Your<br>
+            <span>Somewhere.</span>
+        </h1>
+
+        <p>
+            Not just a place to sleep. A place to make memories.
+            Explore beautiful stays, discover new destinations
+            and find somewhere that feels just right.
+        </p>
+
+        <div class="discover-stats">
+            <i class="fa-solid fa-compass"></i>
+            <span>Your next adventure starts here.</span>
+        </div>
+    </section>
+
+    <!-- SEARCH AND FILTERS -->
+    <section class="discovery-filter-panel">
+
+        <div class="filter-heading">
+            <h3>
+                <i class="fa-solid fa-sliders"></i>
+                Find Your Perfect Stay
+            </h3>
+
+            <a href="/listings" class="clear-filters">
+                <i class="fa-solid fa-rotate-left me-1"></i>
+                Clear all
+            </a>
+        </div>
+
+        <form action="/listings" method="GET">
+            <div class="row g-3">
+
+                <div class="col-12 col-lg-6">
+                    <label class="filter-label">Destination or property</label>
+
+                    <div class="search-field">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="text"
+                            name="search"
+                            class="filter-input"
+                            placeholder="Search city, country or stay..."
+                            value="<%= filters?.search || '' %>"
+                        >
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label class="filter-label">Country</label>
+
+                    <select name="country" class="filter-select">
+                        <option value="">All destinations</option>
+
+                        <% (countries || []).forEach(country => { %>
+                            <option
+                                value="<%= country %>"
+                                <%= filters?.country === country ? "selected" : "" %>
+                            >
+                                <%= country %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label class="filter-label">Property type</label>
+
+                    <select name="propertyType" class="filter-select">
+                        <option value="">All property types</option>
+
+                        <% (propertyTypes || []).forEach(type => { %>
+                            <option
+                                value="<%= type %>"
+                                <%= filters?.propertyType === type ? "selected" : "" %>
+                            >
+                                <%= type %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label class="filter-label">Stay category</label>
+
+                    <select name="category" class="filter-select">
+                        <option value="">All categories</option>
+
+                        <% (categories || []).forEach(category => { %>
+                            <option
+                                value="<%= category %>"
+                                <%= filters?.category === category ? "selected" : "" %>
+                            >
+                                <%= category %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-5">
+                    <label class="filter-label">Price per night (₹)</label>
+
+                    <div class="price-inputs">
+                        <input
+                            type="number"
+                            name="minPrice"
+                            class="filter-input"
+                            placeholder="Minimum"
+                            min="0"
+                            value="<%= filters?.minPrice ?? '' %>"
+                        >
+
+                        <input
+                            type="number"
+                            name="maxPrice"
+                            class="filter-input"
+                            placeholder="Maximum"
+                            min="0"
+                            value="<%= filters?.maxPrice ?? '' %>"
+                        >
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <label class="filter-label">Sort by</label>
+
+                    <select name="sort" class="filter-select">
+                        <option value="recommended" <%= filters?.sort === "recommended" ? "selected" : "" %>>
+                            Recommended
+                        </option>
+
+                        <option value="price-low" <%= filters?.sort === "price-low" ? "selected" : "" %>>
+                            Price: Low to High
+                        </option>
+
+                        <option value="price-high" <%= filters?.sort === "price-high" ? "selected" : "" %>>
+                            Price: High to Low
+                        </option>
+
+                        <option value="newest" <%= filters?.sort === "newest" ? "selected" : "" %>>
+                            Newest First
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="apply-filter-btn">
+                    <i class="fa-solid fa-magnifying-glass me-2"></i>
+                    Search Stays
+                </button>
+
+                <span class="filter-hint">
+                    Combine multiple filters to narrow down your search.
+                </span>
+            </div>
+        </form>
+    </section>
+
+    <!-- CATEGORY FILTERS -->
+    <section class="category-section">
+
+        <h3 class="category-heading">Explore by experience</h3>
+
+        <div class="category-list">
+
+            <% const categoryIcons = {
+                "Beach": "fa-umbrella-beach",
+                "Mountains": "fa-mountain-sun",
+                "Countryside": "fa-tree",
+                "Luxury": "fa-gem",
+                "City": "fa-city",
+                "Camping": "fa-campground",
+                "Lakeside": "fa-water",
+                "Island": "fa-island-tropical",
+                "Other": "fa-house"
+            }; %>
+
+            <% (categories || []).forEach(category => { %>
+
+                <%
+                    const categoryParams = new URLSearchParams();
+
+                    Object.entries(filters || {}).forEach(([key, value]) => {
+                        if (value !== undefined && value !== null && value !== "" && key !== "category") {
+                            categoryParams.set(key, value);
+                        }
+                    });
+
+                    categoryParams.set(
+                        "category",
+                        filters?.category === category ? "" : category
+                    );
+
+                    categoryParams.delete("page");
+
+                    const categoryHref = "/listings?" + categoryParams.toString();
+                %>
+
+                <a
+                    href="<%= categoryHref %>"
+                    class="category-chip <%= filters?.category === category ? 'active' : '' %>"
+                >
+                    <i class="fa-solid <%= categoryIcons[category] || 'fa-house' %>"></i>
+                    <%= category %>
+                </a>
+
+            <% }) %>
+
+        </div>
+    </section>
+
+    <!-- PROPERTY COLLECTION -->
+    <section class="property-section">
+
+        <div class="property-section-heading">
+            <div>
+                <h2>Places Worth Discovering</h2>
+                <p>Explore stays picked for your next getaway.</p>
+            </div>
+
+            <span class="stay-count">
+                <%= totalListings %> STAYS
+            </span>
+        </div>
+
+        <div class="results-toolbar">
+
+            <span class="results-text">
+                Showing
+                <strong><%= allListings.length %></strong>
+                of
+                <strong><%= totalListings %></strong>
+                stays
+            </span>
+
+            <div class="results-controls">
+
+                <div class="tax-toggle-wrapper">
+                    <div class="tax-toggle-text">
+                        <strong>Include estimated taxes</strong>
+                        <small>Illustrative 10% estimate</small>
+                    </div>
+
+                    <label class="tax-switch" for="stayioTaxToggle">
+                        <input
+                            type="checkbox"
+                            id="stayioTaxToggle"
+                            aria-label="Include estimated taxes in displayed prices"
+                        >
+                        <span class="tax-slider"></span>
+                    </label>
+                </div>
+
+                <% if (totalListings > 0) { %>
+                    <div class="sort-wrapper">
+                        <label for="quickSort">Sort:</label>
+
+                        <select id="quickSort" class="sort-select">
+                            <option value="recommended" <%= filters?.sort === "recommended" ? "selected" : "" %>>
+                                Recommended
+                            </option>
+
+                            <option value="price-low" <%= filters?.sort === "price-low" ? "selected" : "" %>>
+                                Price: Low to High
+                            </option>
+
+                            <option value="price-high" <%= filters?.sort === "price-high" ? "selected" : "" %>>
+                                Price: High to Low
+                            </option>
+
+                            <option value="newest" <%= filters?.sort === "newest" ? "selected" : "" %>>
+                                Newest First
+                            </option>
+                        </select>
+                    </div>
+                <% } %>
+
+            </div>
+        </div>
+
+        <% if (allListings.length === 0) { %>
+
+            <div class="empty-stays">
+                <i class="fa-solid fa-house-circle-check"></i>
+                <h3>No stays found.</h3>
+
+                <p>
+                    We couldn't find properties matching those filters.
+                    Try another destination or adjust your price range.
+                </p>
+
+                <a href="/listings">
+                    <i class="fa-solid fa-rotate-left me-2"></i>
+                    Explore All Stays
+                </a>
+            </div>
+
+        <% } else { %>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+
+                <% for (let listing of allListings) { %>
+
+                    <%
+                        const isWishlisted = currentUser &&
+                            Array.isArray(currentUser.wishlist) &&
+                            currentUser.wishlist.some(
+                                savedId => savedId.toString() === listing._id.toString()
+                            );
+                    %>
+
+                    <div class="col">
+
+                        <article class="stay-card">
+
+                            <div class="stay-image-wrapper">
+
+                                <a
+                                    href="/listings/<%= listing._id %>"
+                                    class="stay-image-link"
+                                    aria-label="View <%= listing.title %>"
+                                >
+                                    <img
+                                        class="stay-image"
+                                        src="<%= (listing.images && listing.images.length > 0 && listing.images[0].url) ? listing.images[0].url : (listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6') %>"
+                                        alt="<%= listing.title %>"
+                                        loading="lazy"
+                                    >
+                                </a>
+
+                                <span class="stay-image-label">
+                                    <i class="fa-solid fa-location-dot me-1"></i>
+                                    <%= listing.category && listing.category !== "Other" ? listing.category : "STAYIO STAY" %>
+                                </span>
+
+                                <% if (listing.featured) { %>
+                                    <span class="featured-label">
+                                        <i class="fa-solid fa-star me-1"></i>
+                                        Featured
+                                    </span>
+                                <% } %>
+
+                                <% if (currentUser) { %>
+
+                                    <form
+                                        action="<%= isWishlisted ? '/wishlist/' + listing._id + '?_method=DELETE' : '/wishlist/' + listing._id %>"
+                                        method="POST"
+                                        class="wishlist-card-form"
+                                    >
+                                        <button
+                                            type="submit"
+                                            class="wishlist-card-button <%= isWishlisted ? 'saved' : '' %>"
+                                            aria-label="<%= isWishlisted ? 'Remove from wishlist' : 'Add to wishlist' %>"
+                                            title="<%= isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist' %>"
+                                        >
+                                            <% if (isWishlisted) { %>
+                                                <i class="fa-solid fa-heart"></i>
+                                            <% } else { %>
+                                                <i class="fa-regular fa-heart"></i>
+                                            <% } %>
+                                        </button>
+                                    </form>
+
+                                <% } else { %>
+
+                                    <a
+                                        href="/login"
+                                        class="wishlist-card-form wishlist-card-button"
+                                        aria-label="Login to add to wishlist"
+                                        title="Login to save this stay"
+                                    >
+                                        <i class="fa-regular fa-heart"></i>
+                                    </a>
+
+                                <% } %>
+
+                            </div>
+
+                            <a
+                                href="/listings/<%= listing._id %>"
+                                class="stay-card-link"
+                            >
+                                <div class="stay-card-body">
+
+                                    <div class="stay-location">
+                                        <i class="fa-solid fa-map-pin"></i>
+
+                                        <span>
+                                            <%= listing.location || "Explore destination" %><% if (listing.country) { %>, <%= listing.country %><% } %>
+                                        </span>
+                                    </div>
+
+                                    <h5 class="stay-title">
+                                        <%= listing.title %>
+                                    </h5>
+
+                                    <div class="stay-card-bottom">
+
+                                        <div class="stay-price">
+
+                                            <span
+                                                class="stay-price-amount"
+                                                data-base-price="<%= Number(listing.price || 0) %>"
+                                            >
+                                                ₹<%= Number(listing.price || 0).toLocaleString("en-IN") %>
+                                            </span>
+
+                                            <small>/ night</small>
+
+                                            <span class="stay-tax-note">
+                                                Excluding taxes
+                                            </span>
+                                        </div>
+
+                                        <span class="stay-explore">
+                                            Explore
+                                            <i class="fa-solid fa-arrow-right"></i>
+                                        </span>
+
+                                    </div>
+                                </div>
+                            </a>
+
+                            <!-- ADD TO COMPARE -->
+                            <div class="compare-card-action">
+                                <button
+                                    type="button"
+                                    class="add-compare-btn"
+                                    data-listing-id="<%= listing._id %>"
+                                    aria-pressed="false"
+                                >
+                                    <i class="fa-solid fa-scale-balanced"></i>
+                                    <span>Add to Compare</span>
+                                </button>
+                            </div>
+
+                        </article>
+                    </div>
+
+                <% } %>
+
+            </div>
+
+            <!-- PAGINATION -->
+            <% if (totalPages > 1) { %>
+
+                <%
+                    const paginationParams = new URLSearchParams();
+
+                    Object.entries(filters || {}).forEach(([key, value]) => {
+                        if (value !== undefined && value !== null && value !== "") {
+                            paginationParams.set(key, value);
+                        }
+                    });
+                %>
+
+                <nav class="stay-pagination" aria-label="Listing pagination">
+
+                    <% paginationParams.set("page", currentPage - 1); %>
+
+                    <a
+                        href="/listings?<%= paginationParams.toString() %>"
+                        class="page-link-custom <%= !hasPreviousPage ? 'disabled' : '' %>"
+                        aria-label="Previous page"
+                    >
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </a>
+
+                    <% for (let pageNumber = 1; pageNumber <= totalPages; pageNumber++) { %>
+
+                        <% paginationParams.set("page", pageNumber); %>
+
+                        <a
+                            href="/listings?<%= paginationParams.toString() %>"
+                            class="page-link-custom <%= currentPage === pageNumber ? 'active' : '' %>"
+                        >
+                            <%= pageNumber %>
+                        </a>
+
+                    <% } %>
+
+                    <% paginationParams.set("page", currentPage + 1); %>
+
+                    <a
+                        href="/listings?<%= paginationParams.toString() %>"
+                        class="page-link-custom <%= !hasNextPage ? 'disabled' : '' %>"
+                        aria-label="Next page"
+                    >
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+
+                </nav>
+
+            <% } %>
+
+        <% } %>
+
+    </section>
+</div>
+
+<!-- FLOATING COMPARISON BAR -->
+<div class="stayio-compare-bar" id="stayioCompareBar">
+
+    <div class="compare-bar-info">
+        <div class="compare-bar-icon">
+            <i class="fa-solid fa-scale-balanced"></i>
+        </div>
+
+        <div>
+            <strong id="compareBarCount">0 of 3 stays selected</strong>
+            <small>Choose up to three properties</small>
+        </div>
+    </div>
+
+    <div class="compare-bar-actions">
+
+        <button
+            type="button"
+            class="clear-compare-btn"
+            id="clearCompareSelection"
+        >
+            Clear
+        </button>
+
+        <a href="/compare" class="compare-now-btn" id="compareNowButton">
+            Compare Now
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* ======================================
+       STAYCOMPARE SELECTION
+    ====================================== */
+
+    const STORAGE_KEY = "stayioCompareIds";
+    const MAX_COMPARE = 3;
+
+    const compareButtons = document.querySelectorAll(".add-compare-btn");
+    const compareBar = document.getElementById("stayioCompareBar");
+    const compareBarCount = document.getElementById("compareBarCount");
+    const compareNowButton = document.getElementById("compareNowButton");
+    const clearCompareButton = document.getElementById("clearCompareSelection");
+    const navbarCounter = document.getElementById("navbarCompareCount");
+
+    function getSelectedIds() {
+        try {
+            const stored = JSON.parse(
+                sessionStorage.getItem(STORAGE_KEY) || "[]"
+            );
+
+            if (!Array.isArray(stored)) return [];
+
+            return [...new Set(stored.map(String))].slice(0, MAX_COMPARE);
+
+        } catch (error) {
+            console.warn("Could not read comparison selection:", error);
+            return [];
+        }
+    }
+
+    function saveSelectedIds(ids) {
+        const cleanIds = [...new Set(ids.map(String))].slice(0, MAX_COMPARE);
+
+        try {
+            sessionStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(cleanIds)
+            );
+        } catch (error) {
+            console.warn("Could not save comparison selection:", error);
+        }
+
+        return cleanIds;
+    }
+
+    function updateCompareInterface() {
+
+        const selectedIds = getSelectedIds();
+        const count = selectedIds.length;
+
+        // Update property buttons
+        compareButtons.forEach(button => {
+
+            const id = button.dataset.listingId;
+            const isSelected = selectedIds.includes(id);
+
+            button.classList.toggle("selected", isSelected);
+            button.setAttribute("aria-pressed", String(isSelected));
+
+            const label = button.querySelector("span");
+            const icon = button.querySelector("i");
+
+            if (label) {
+                label.textContent = isSelected
+                    ? "Added to Compare"
+                    : "Add to Compare";
+            }
+
+            if (icon) {
+                icon.className = isSelected
+                    ? "fa-solid fa-check"
+                    : "fa-solid fa-scale-balanced";
+            }
+
+            button.disabled = !isSelected && count >= MAX_COMPARE;
+
+            button.title = button.disabled
+                ? "You can compare up to 3 properties."
+                : "";
+
+        });
+
+        // Update floating comparison bar
+        if (compareBar && compareBarCount) {
+
+            compareBarCount.textContent =
+                count + " of 3 stays selected";
+
+            compareBar.classList.toggle(
+                "visible",
+                count > 0
+            );
+
+        }
+
+        // Update Compare Now URL
+        if (compareNowButton) {
+
+            compareNowButton.href = count > 0
+                ? "/compare?ids=" + encodeURIComponent(selectedIds.join(","))
+                : "/compare";
+
+        }
+
+        // Update navbar counter immediately
+        if (navbarCounter) {
+
+            navbarCounter.textContent = count;
+
+            navbarCounter.style.display = count > 0
+                ? "inline-flex"
+                : "none";
+
+        }
+
+    }
+
+    // Add or remove individual properties
+    compareButtons.forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const id = this.dataset.listingId;
+            let selectedIds = getSelectedIds();
+
+            if (selectedIds.includes(id)) {
+
+                selectedIds = selectedIds.filter(item => item !== id);
+
+            } else {
+
+                if (selectedIds.length >= MAX_COMPARE) {
+                    alert(
+                        "You can compare a maximum of 3 stays. Remove one to select another."
+                    );
+                    return;
+                }
+
+                selectedIds.push(id);
+
+            }
+
+            saveSelectedIds(selectedIds);
+            updateCompareInterface();
+
+        });
+
+    });
+
+    // Clear all selected properties
+    if (clearCompareButton) {
+
+        clearCompareButton.addEventListener("click", function () {
+
+            saveSelectedIds([]);
+            updateCompareInterface();
+
+        });
+
+    }
+
+    // Initial synchronization
+    updateCompareInterface();
+
+
+    /* ======================================
+       QUICK SORT
+    ====================================== */
+
+    const quickSort = document.getElementById("quickSort");
+
+    if (quickSort) {
+
+        quickSort.addEventListener("change", function () {
+
+            const params = new URLSearchParams(
+                window.location.search
+            );
+
+            params.set("sort", this.value);
+            params.delete("page");
+
+            window.location.href =
+                "/listings?" + params.toString();
+
+        });
+
+    }
+
+
+    /* ======================================
+       TAX TOGGLE
+    ====================================== */
+
+    const taxToggle = document.getElementById("stayioTaxToggle");
+
+    const taxPriceElements = document.querySelectorAll(
+        ".stay-price-amount"
+    );
+
+    const TAX_RATE = 0.10;
+    const TAX_STORAGE_KEY = "stayioIncludeTax";
+
+    function formatStayioPrice(amount) {
+        return "₹" + Math.round(amount).toLocaleString("en-IN");
+    }
+
+    function updateStayioPrices(includeTax) {
+
+        taxPriceElements.forEach(priceElement => {
+
+            const basePrice = Number(
+                priceElement.dataset.basePrice || 0
+            );
+
+            const displayedPrice = includeTax
+                ? basePrice * (1 + TAX_RATE)
+                : basePrice;
+
+            priceElement.textContent =
+                formatStayioPrice(displayedPrice);
+
+            const taxNote = priceElement
+                .closest(".stay-price")
+                .querySelector(".stay-tax-note");
+
+            if (taxNote) {
+
+                taxNote.textContent = includeTax
+                    ? "Including estimated taxes"
+                    : "Excluding taxes";
+
+            }
+
+        });
+
+    }
+
+    if (taxToggle) {
+
+        let savedTaxPreference = false;
+
+        try {
+
+            savedTaxPreference =
+                localStorage.getItem(TAX_STORAGE_KEY) === "true";
+
+        } catch (error) {
+
+            console.warn("Could not read tax preference:", error);
+
+        }
+
+        taxToggle.checked = savedTaxPreference;
+        updateStayioPrices(savedTaxPreference);
+
+        taxToggle.addEventListener("change", function () {
+
+            const includeTax = this.checked;
+
+            updateStayioPrices(includeTax);
+
+            try {
+
+                localStorage.setItem(
+                    TAX_STORAGE_KEY,
+                    String(includeTax)
+                );
+
+            } catch (error) {
+
+                console.warn("Could not save tax preference:", error);
+
+            }
+
+        });
+
+    }
+
+
+    /* ======================================
+       PREVENT NEGATIVE PRICES
+    ====================================== */
+
+    document.querySelectorAll(
+        'input[name="minPrice"], input[name="maxPrice"]'
+    ).forEach(input => {
+
+        input.addEventListener("input", function () {
+
+            if (Number(this.value) < 0) {
+                this.value = 0;
+            }
+
+        });
+
+    });
+
+});
+</script>

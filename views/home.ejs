@@ -1,0 +1,1204 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+    .home-page {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding-bottom: 55px;
+    }
+
+    /* HERO */
+
+    .home-hero {
+        position: relative;
+        min-height: 490px;
+        display: flex;
+        align-items: flex-start;
+        overflow: hidden;
+        border-radius: 20px;
+        margin-top: 5px;
+
+        background:
+            linear-gradient(
+                90deg,
+                rgba(17,17,17,0.90),
+                rgba(17,17,17,0.62),
+                rgba(17,17,17,0.12)
+            ),
+            url("https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=2000&q=85");
+
+        background-size: cover;
+        background-position: center;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 65px 55px;
+        width: 100%;
+        max-width: 800px;
+        color: white;
+    }
+
+    .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #F4A17F;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
+
+    .hero-content h1 {
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(40px, 5.5vw, 67px);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -2.5px;
+        color: white;
+        margin-bottom: 18px;
+    }
+
+    .hero-content h1 span {
+        color: #F18A60;
+    }
+
+    .hero-content > p {
+        max-width: 480px;
+        font-size: 15px;
+        line-height: 1.8;
+        color: rgba(255,255,255,0.88);
+        margin-bottom: 27px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero-primary-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: #D9541E;
+        color: white;
+        padding: 14px 24px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 800;
+        transition: all 0.25s ease;
+        border: 1px solid #D9541E;
+    }
+
+    .hero-primary-btn:hover {
+        background: white;
+        border-color: white;
+        color: #111111;
+        transform: translateY(-3px);
+    }
+
+    .hero-secondary-btn {
+        color: white;
+        padding: 14px 18px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .hero-secondary-btn:hover {
+        color: #F18A60;
+    }
+
+    /* HOMEPAGE SEARCH */
+
+    .home-search {
+        max-width: 650px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 9px;
+        background: #FFFFFF;
+        border: 1px solid rgba(255,255,255,0.5);
+        border-radius: 12px;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.20);
+        margin-bottom: 22px;
+    }
+
+    .home-search-input {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 12px;
+    }
+
+    .home-search-input i {
+        color: #D9541E;
+        font-size: 17px;
+    }
+
+    .home-search-input input {
+        width: 100%;
+        min-width: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #111111;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        padding: 10px 0;
+    }
+
+    .home-search-input input::placeholder {
+        color: #999084;
+    }
+
+    .home-search-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 46px;
+        padding: 0 22px;
+        background: #D9541E;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 800;
+        white-space: nowrap;
+        transition: 0.2s ease;
+    }
+
+    .home-search-btn:hover {
+        background: #111111;
+    }
+
+    .home-search-hint {
+        color: rgba(255,255,255,0.75);
+        font-size: 11px;
+        margin-bottom: 0;
+    }
+
+    /* INTRO */
+
+    .home-intro {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 45px;
+        align-items: center;
+        padding: 65px 25px;
+    }
+
+    .home-intro-label,
+    .home-section-eyebrow {
+        color: #D9541E;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 13px;
+    }
+
+    .home-intro h2 {
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(29px, 4vw, 42px);
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        line-height: 1.2;
+        margin-bottom: 18px;
+    }
+
+    .home-intro h2 span {
+        color: #D9541E;
+    }
+
+    .home-intro-text {
+        color: #777064;
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .intro-highlight {
+        background: #FAF7F0;
+        border: 1px solid #E5DCCC;
+        border-radius: 16px;
+        padding: 30px;
+    }
+
+    .intro-highlight i {
+        font-size: 27px;
+        color: #D9541E;
+        margin-bottom: 17px;
+    }
+
+    .intro-highlight h3 {
+        font-family: 'Manrope', sans-serif;
+        font-size: 19px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .intro-highlight p {
+        color: #777064;
+        font-size: 14px;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    /* FEATURED STAYS */
+
+    .featured-section {
+        padding: 15px 0 65px;
+    }
+
+    .home-section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 20px;
+        margin-bottom: 27px;
+    }
+
+    .home-section-heading h2 {
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(25px, 4vw, 35px);
+        font-weight: 800;
+        letter-spacing: -1px;
+        margin: 0;
+    }
+
+    .home-section-heading p {
+        color: #82796D;
+        font-size: 13px;
+        margin: 8px 0 0;
+    }
+
+    .featured-heading-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    .view-all-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #D9541E;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .view-all-link:hover {
+        color: #111111;
+    }
+
+    /* HOMEPAGE TAX SWITCH */
+
+    .home-tax-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 12px;
+        background: #FAF7F0;
+        border: 1px solid #E5DCCC;
+        border-radius: 9px;
+    }
+
+    .home-tax-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .home-tax-text strong {
+        color: #111111;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .home-tax-text small {
+        color: #82796D;
+        font-size: 10px;
+    }
+
+    .home-tax-switch {
+        position: relative;
+        display: inline-block;
+        width: 39px;
+        height: 22px;
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    .home-tax-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .home-tax-slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background: #C9C0B3;
+        border-radius: 30px;
+        transition: 0.25s ease;
+    }
+
+    .home-tax-slider::before {
+        position: absolute;
+        content: "";
+        width: 16px;
+        height: 16px;
+        left: 3px;
+        top: 3px;
+        background: #FFFFFF;
+        border-radius: 50%;
+        transition: 0.25s ease;
+    }
+
+    .home-tax-switch input:checked + .home-tax-slider {
+        background: #D9541E;
+    }
+
+    .home-tax-switch input:checked + .home-tax-slider::before {
+        transform: translateX(17px);
+    }
+
+    .home-tax-switch input:focus-visible + .home-tax-slider {
+        outline: 3px solid rgba(217,84,30,0.25);
+        outline-offset: 3px;
+    }
+
+    .featured-card-link {
+        text-decoration: none;
+        color: #111111;
+        display: block;
+        height: 100%;
+    }
+
+    .featured-card {
+        height: 100%;
+        background: #FAF7F0;
+        border: 1px solid #E5DCCC;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .featured-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 30px rgba(17,17,17,0.10);
+    }
+
+    .featured-image-wrapper {
+        height: 215px;
+        overflow: hidden;
+        position: relative;
+        background: #E5DCCC;
+    }
+
+    .featured-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .featured-card:hover img {
+        transform: scale(1.06);
+    }
+
+    .featured-badge {
+        position: absolute;
+        top: 13px;
+        left: 13px;
+        padding: 7px 12px;
+        background: #F3EEE3;
+        color: #111111;
+        border-radius: 30px;
+        font-size: 10px;
+        font-weight: 800;
+    }
+
+    .featured-card-body {
+        padding: 18px;
+    }
+
+    .featured-location {
+        color: #82796D;
+        font-size: 12px;
+        margin-bottom: 9px;
+    }
+
+    .featured-location i {
+        color: #D9541E;
+        margin-right: 5px;
+    }
+
+    .featured-card-body h3 {
+        font-family: 'Manrope', sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .featured-card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 13px;
+        border-top: 1px solid #E5DCCC;
+    }
+
+    .featured-price {
+        font-size: 15px;
+        font-weight: 800;
+    }
+
+    .featured-price small {
+        color: #82796D;
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+    .featured-tax-note {
+        display: block;
+        color: #82796D;
+        font-size: 10px;
+        font-weight: 500;
+        margin-top: 4px;
+    }
+
+    .featured-arrow {
+        color: #D9541E;
+    }
+
+    /* WHY STAYIO */
+
+    .why-section {
+        background: #111111;
+        color: #F3EEE3;
+        border-radius: 18px;
+        padding: 55px 35px;
+        margin-bottom: 60px;
+    }
+
+    .why-heading {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .why-heading .home-section-eyebrow {
+        color: #F18A60;
+    }
+
+    .why-heading h2 {
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(26px, 4vw, 38px);
+        font-weight: 800;
+        color: #F3EEE3;
+    }
+
+    .why-heading p {
+        color: rgba(243,238,227,0.65);
+        font-size: 14px;
+    }
+
+    .why-card {
+        padding: 20px;
+        height: 100%;
+    }
+
+    .why-icon {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 13px;
+        background: rgba(217,84,30,0.16);
+        color: #F18A60;
+        font-size: 21px;
+        margin-bottom: 20px;
+    }
+
+    .why-card h3 {
+        font-family: 'Manrope', sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+        color: #F3EEE3;
+        margin-bottom: 12px;
+    }
+
+    .why-card p {
+        color: rgba(243,238,227,0.65);
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    /* FINAL CTA */
+
+    .home-cta {
+        text-align: center;
+        padding: 25px 20px 50px;
+    }
+
+    .home-cta h2 {
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(29px, 5vw, 43px);
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        margin-bottom: 13px;
+    }
+
+    .home-cta h2 span {
+        color: #D9541E;
+    }
+
+    .home-cta p {
+        color: #82796D;
+        font-size: 14px;
+        margin-bottom: 23px;
+    }
+
+    .home-empty {
+        background: #FAF7F0;
+        border: 1px dashed #D5C8B6;
+        border-radius: 15px;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .home-empty i {
+        color: #D9541E;
+        font-size: 32px;
+        margin-bottom: 15px;
+    }
+
+    .home-empty h3 {
+        font-family: 'Manrope', sans-serif;
+        font-weight: 800;
+    }
+
+    .home-empty p {
+        color: #82796D;
+        font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 768px) {
+        .home-hero {
+            min-height: 490px;
+        }
+
+        .hero-content {
+            padding: 55px 30px;
+        }
+
+        .home-intro {
+            grid-template-columns: 1fr;
+            gap: 25px;
+            padding: 45px 10px;
+        }
+
+        .why-section {
+            padding: 40px 18px;
+        }
+
+        .home-section-heading {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .featured-heading-actions {
+            width: 100%;
+            justify-content: space-between;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .home-hero {
+            min-height: 540px;
+            border-radius: 13px;
+        }
+
+        .hero-content {
+            padding: 42px 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 39px;
+            letter-spacing: -1.8px;
+        }
+
+        .hero-content > p {
+            font-size: 13px;
+        }
+
+        .home-search {
+            align-items: stretch;
+            flex-direction: column;
+            gap: 5px;
+            padding: 8px;
+        }
+
+        .home-search-input {
+            min-height: 45px;
+        }
+
+        .home-search-btn {
+            width: 100%;
+        }
+
+        .hero-buttons {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .featured-heading-actions {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+</style>
+
+
+<div class="home-page">
+
+    <!-- HERO -->
+
+    <section class="home-hero">
+
+        <div class="hero-content">
+
+            <div class="hero-eyebrow">
+                <i class="fa-solid fa-earth-americas"></i>
+                WELCOME TO STAYIO
+            </div>
+
+            <h1>
+                The world is waiting.<br>
+                <span>Find your somewhere.</span>
+            </h1>
+
+            <p>
+                From peaceful escapes to unforgettable city stays,
+                discover places that make every journey worth remembering.
+                Your next favourite destination starts here.
+            </p>
+
+            <!-- HOMEPAGE SEARCH -->
+
+            <form action="/listings" method="GET" class="home-search">
+
+                <div class="home-search-input">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <input
+                        type="search"
+                        name="search"
+                        placeholder="Where do you want to go?"
+                        aria-label="Search destination or property"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="home-search-btn">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Search Stays
+
+                </button>
+
+            </form>
+
+            <p class="home-search-hint">
+                <i class="fa-solid fa-compass me-1"></i>
+                Search by destination, country or property name.
+            </p>
+
+            <div class="hero-buttons mt-4">
+
+                <a href="/listings" class="hero-primary-btn">
+                    Explore Stays
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a href="/listings/new" class="hero-secondary-btn">
+                    Become a Host
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="home-intro">
+
+        <div>
+
+            <div class="home-intro-label">
+                MORE THAN JUST A STAY
+            </div>
+
+            <h2>
+                Find places that<br>
+                feel like <span>your kind of place.</span>
+            </h2>
+
+            <p class="home-intro-text">
+                Every journey deserves a place worth coming back to.
+                Whether you're chasing adventure, planning a relaxing
+                getaway or exploring somewhere new, STAYIO helps you
+                discover spaces that make travelling special.
+            </p>
+
+        </div>
+
+        <div class="intro-highlight">
+
+            <i class="fa-solid fa-compass"></i>
+
+            <h3>Your journey. Your destination. Your stay.</h3>
+
+            <p>
+                Explore unique properties, discover new locations
+                and find the perfect place for your next adventure.
+                There's always somewhere waiting to be discovered.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED STAYS -->
+
+    <section class="featured-section">
+
+        <div class="home-section-heading">
+
+            <div>
+
+                <div class="home-section-eyebrow">
+                    THE STAYIO COLLECTION
+                </div>
+
+                <h2>Somewhere You'll Love</h2>
+
+                <p>
+                    A glimpse of the stays waiting for you.
+                </p>
+
+            </div>
+
+
+            <div class="featured-heading-actions">
+
+                <!-- TAX SWITCH -->
+
+                <div class="home-tax-toggle">
+
+                    <div class="home-tax-text">
+
+                        <strong>Include estimated taxes</strong>
+
+                        <small>Illustrative 10% estimate</small>
+
+                    </div>
+
+                    <label
+                        class="home-tax-switch"
+                        for="homeTaxToggle"
+                    >
+
+                        <input
+                            type="checkbox"
+                            id="homeTaxToggle"
+                            aria-label="Include estimated taxes in displayed prices"
+                        >
+
+                        <span class="home-tax-slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <a href="/listings" class="view-all-link">
+                    View All Stays
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <% if (featuredListings && featuredListings.length > 0) { %>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+
+                <% for (let listing of featuredListings) { %>
+
+                    <%
+                        const featuredImage =
+                            listing.images &&
+                            listing.images.length > 0 &&
+                            listing.images[0].url
+                                ? listing.images[0].url
+                                : (
+                                    listing.image && listing.image.url
+                                        ? listing.image.url
+                                        : "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1000&q=80"
+                                );
+                    %>
+
+                    <div class="col">
+
+                        <a
+                            href="/listings/<%= listing._id %>"
+                            class="featured-card-link"
+                        >
+
+                            <article class="featured-card">
+
+                                <div class="featured-image-wrapper">
+
+                                    <img
+                                        src="<%= featuredImage %>"
+                                        alt="<%= listing.title %>"
+                                        loading="lazy"
+                                    >
+
+                                    <span class="featured-badge">
+
+                                        <% if (listing.featured) { %>
+
+                                            <i class="fa-solid fa-star me-1"></i>
+                                            STAYIO PICK
+
+                                        <% } else { %>
+
+                                            <i class="fa-solid fa-compass me-1"></i>
+                                            DISCOVER STAY
+
+                                        <% } %>
+
+                                    </span>
+
+                                </div>
+
+                                <div class="featured-card-body">
+
+                                    <div class="featured-location">
+
+                                        <i class="fa-solid fa-location-dot"></i>
+
+                                        <%= listing.location || "Explore destination" %>
+
+                                        <% if (listing.country) { %>
+                                            , <%= listing.country %>
+                                        <% } %>
+
+                                    </div>
+
+                                    <h3>
+                                        <%= listing.title %>
+                                    </h3>
+
+                                    <div class="featured-card-footer">
+
+                                        <div class="featured-price">
+
+                                            <span
+                                                class="home-price-amount"
+                                                data-base-price="<%= Number(listing.price || 0) %>"
+                                            >
+                                                ₹<%= Number(listing.price || 0).toLocaleString("en-IN") %>
+                                            </span>
+
+                                            <small>/ night</small>
+
+                                            <span class="featured-tax-note">
+                                                Excluding taxes
+                                            </span>
+
+                                        </div>
+
+                                        <span class="featured-arrow">
+                                            <i class="fa-solid fa-arrow-right"></i>
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </article>
+
+                        </a>
+
+                    </div>
+
+                <% } %>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="home-empty">
+
+                <i class="fa-solid fa-house"></i>
+
+                <h3>Beautiful stays are coming.</h3>
+
+                <p>Our collection is waiting for its first properties.</p>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+
+    <!-- WHY STAYIO -->
+
+    <section class="why-section">
+
+        <div class="why-heading">
+
+            <div class="home-section-eyebrow">
+                THE STAYIO DIFFERENCE
+            </div>
+
+            <h2>Travel Should Feel This Good.</h2>
+
+            <p>
+                Because the right place can make an entire journey.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="why-card">
+
+                    <div class="why-icon">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+
+                    <h3>Discover More</h3>
+
+                    <p>
+                        Explore different destinations and find
+                        properties that make every trip unique.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="why-card">
+
+                    <div class="why-icon">
+                        <i class="fa-solid fa-house"></i>
+                    </div>
+
+                    <h3>Spaces With Character</h3>
+
+                    <p>
+                        From cosy hideaways to beautiful villas,
+                        discover stays with their own personality.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="why-card">
+
+                    <div class="why-icon">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+
+                    <h3>Made for Memories</h3>
+
+                    <p>
+                        Find somewhere special, enjoy the journey
+                        and create memories worth keeping.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL CTA -->
+
+    <section class="home-cta">
+
+        <div class="home-section-eyebrow">
+            YOUR NEXT CHAPTER AWAITS
+        </div>
+
+        <h2>
+            Somewhere amazing<br>
+            is <span>waiting for you.</span>
+        </h2>
+
+        <p>
+            Stop dreaming about your next getaway.
+            Start discovering it.
+        </p>
+
+        <a href="/listings" class="hero-primary-btn">
+            Find Your Stay
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </section>
+
+</div>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        // ========================================
+        // HOMEPAGE TAX TOGGLE
+        // ========================================
+
+        const taxToggle = document.getElementById("homeTaxToggle");
+
+        const priceElements = document.querySelectorAll(
+            ".home-price-amount"
+        );
+
+        const TAX_RATE = 0.10;
+
+        const TAX_STORAGE_KEY = "stayioIncludeTax";
+
+
+        function formatHomePrice(amount) {
+
+            return "₹" + Math.round(amount).toLocaleString("en-IN");
+
+        }
+
+
+        function updateHomePrices(includeTax) {
+
+            priceElements.forEach((priceElement) => {
+
+                const basePrice = Number(
+                    priceElement.dataset.basePrice || 0
+                );
+
+                const displayedPrice = includeTax
+                    ? basePrice * (1 + TAX_RATE)
+                    : basePrice;
+
+                priceElement.textContent =
+                    formatHomePrice(displayedPrice);
+
+                const taxNote = priceElement
+                    .closest(".featured-price")
+                    .querySelector(".featured-tax-note");
+
+                if (taxNote) {
+
+                    taxNote.textContent = includeTax
+                        ? "Including estimated taxes"
+                        : "Excluding taxes";
+
+                }
+
+            });
+
+        }
+
+
+        if (taxToggle) {
+
+            let savedTaxPreference = false;
+
+            try {
+
+                savedTaxPreference =
+                    localStorage.getItem(TAX_STORAGE_KEY) === "true";
+
+            } catch (error) {
+
+                console.warn(
+                    "Could not read saved tax preference:",
+                    error
+                );
+
+            }
+
+            taxToggle.checked = savedTaxPreference;
+
+            updateHomePrices(savedTaxPreference);
+
+
+            taxToggle.addEventListener("change", function () {
+
+                const includeTax = this.checked;
+
+                updateHomePrices(includeTax);
+
+                try {
+
+                    localStorage.setItem(
+                        TAX_STORAGE_KEY,
+                        String(includeTax)
+                    );
+
+                } catch (error) {
+
+                    console.warn(
+                        "Could not save tax preference:",
+                        error
+                    );
+
+                }
+
+            });
+
+        }
+
+    });
+</script>

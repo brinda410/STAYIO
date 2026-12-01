@@ -1,0 +1,896 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+    .edit-listing-page {
+        max-width: 1050px;
+        margin: 35px auto 75px;
+    }
+
+    .edit-heading {
+        margin-bottom: 30px;
+    }
+
+    .edit-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #D9541E;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+    }
+
+    .edit-eyebrow::before {
+        content: "";
+        width: 28px;
+        height: 2px;
+        background: #D9541E;
+    }
+
+    .edit-heading h1 {
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(32px, 5vw, 49px);
+        font-weight: 800;
+        letter-spacing: -2px;
+        line-height: 1.15;
+        margin-bottom: 13px;
+    }
+
+    .edit-heading h1 span {
+        color: #D9541E;
+    }
+
+    .edit-heading p {
+        color: #777064;
+        font-size: 15px;
+        line-height: 1.7;
+        max-width: 570px;
+        margin: 0;
+    }
+
+    .edit-form-card {
+        background: #FAF7F0;
+        border: 1px solid #E5DCCC;
+        border-radius: 20px;
+        padding: 38px 42px;
+        box-shadow: 0 12px 35px rgba(17, 17, 17, 0.045);
+    }
+
+    .edit-section-heading {
+        font-family: 'Manrope', sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
+
+    .edit-section-subtitle {
+        font-size: 13px;
+        color: #8A8276;
+        margin-bottom: 25px;
+    }
+
+    .edit-listing-page .form-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #29251F;
+        margin-bottom: 9px;
+    }
+
+    .edit-listing-page .form-control {
+        min-height: 51px;
+        border: 1px solid #DED4C5;
+        border-radius: 10px;
+        background: #FFFDF8;
+        padding: 13px 16px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        color: #111111;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .edit-listing-page textarea.form-control {
+        min-height: 125px;
+        resize: vertical;
+    }
+
+    .edit-listing-page .form-control:focus {
+        background: #FFFFFF;
+        border-color: #D9541E;
+        box-shadow: 0 0 0 4px rgba(217, 84, 30, 0.10);
+        outline: none;
+    }
+
+    .edit-listing-page input[type="file"].form-control {
+        padding: 10px 13px;
+        cursor: pointer;
+    }
+
+    .edit-listing-page input[type="file"]::file-selector-button {
+        border: none;
+        background: #111111;
+        color: #FFFFFF;
+        padding: 8px 13px;
+        border-radius: 7px;
+        margin-right: 12px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .edit-divider {
+        border: 0;
+        border-top: 1px solid #E9E0D3;
+        margin: 27px 0;
+        opacity: 1;
+    }
+
+    .edit-current-images,
+    .edit-preview-images {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 13px;
+        margin-top: 15px;
+    }
+
+    .edit-image-item {
+        width: 130px;
+        padding: 8px;
+        background: #F3EEE3;
+        border: 1px solid #E5DCCC;
+        border-radius: 12px;
+    }
+
+    .edit-image-item img {
+        width: 100%;
+        height: 90px;
+        object-fit: cover;
+        border-radius: 8px;
+        display: block;
+    }
+
+    .edit-image-item p {
+        margin: 7px 0 0;
+        font-size: 11px;
+        color: #82796D;
+        text-align: center;
+    }
+
+    .edit-preview-item {
+        position: relative;
+        width: 145px;
+        padding: 8px;
+        background: #FFFFFF;
+        border: 1px solid #E5DCCC;
+        border-radius: 12px;
+    }
+
+    .edit-preview-item img {
+        width: 100%;
+        height: 105px;
+        object-fit: cover;
+        border-radius: 8px;
+        display: block;
+    }
+
+    .edit-preview-item p {
+        margin: 8px 0 0;
+        font-size: 11px;
+        color: #82796D;
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .remove-preview-btn {
+        position: absolute;
+        top: 13px;
+        right: 13px;
+        width: 25px;
+        height: 25px;
+        border: none;
+        border-radius: 50%;
+        background: #111111;
+        color: #FFFFFF;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .remove-preview-btn:hover {
+        background: #D9541E;
+        transform: scale(1.08);
+    }
+
+    .preview-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+    }
+
+    .preview-heading h6 {
+        font-family: 'Manrope', sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .preview-count {
+        font-size: 11px;
+        font-weight: 700;
+        color: #D9541E;
+        background: #F8E8DF;
+        padding: 6px 11px;
+        border-radius: 20px;
+    }
+
+    .edit-upload-help {
+        color: #8A8276;
+        font-size: 12px;
+        margin-top: 9px;
+        line-height: 1.6;
+    }
+
+    .edit-upload-help i {
+        color: #D9541E;
+        margin-right: 5px;
+    }
+
+    .edit-form-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+    }
+
+    .edit-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .save-changes-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 51px;
+        padding: 0 26px;
+        border: 1px solid #D9541E;
+        border-radius: 10px;
+        background: #D9541E;
+        color: #FFFFFF;
+        font-family: 'Manrope', sans-serif;
+        font-size: 14px;
+        font-weight: 800;
+        transition: all 0.25s ease;
+    }
+
+    .save-changes-btn:hover {
+        background: #111111;
+        border-color: #111111;
+        color: #FFFFFF;
+        transform: translateY(-2px);
+        box-shadow: 0 7px 18px rgba(17, 17, 17, 0.15);
+    }
+
+    .cancel-edit-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 51px;
+        padding: 0 20px;
+        border: 1px solid #D8CEBF;
+        border-radius: 10px;
+        color: #514A40;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        transition: all 0.2s ease;
+    }
+
+    .cancel-edit-btn:hover {
+        border-color: #111111;
+        background: #111111;
+        color: #FFFFFF;
+    }
+
+    .edit-note {
+        color: #888073;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .edit-note i {
+        color: #D9541E;
+        margin-right: 5px;
+    }
+
+    @media (max-width: 768px) {
+        .edit-listing-page {
+            margin: 20px auto 45px;
+        }
+
+        .edit-form-card {
+            padding: 27px 22px;
+            border-radius: 15px;
+        }
+
+        .edit-heading h1 {
+            letter-spacing: -1.3px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .edit-form-card {
+            padding: 23px 17px;
+        }
+
+        .edit-form-footer {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .edit-actions {
+            flex-direction: column;
+        }
+
+        .save-changes-btn,
+        .cancel-edit-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="edit-listing-page">
+
+    <div class="edit-heading">
+
+        <div class="edit-eyebrow">
+            Your Property, Your Story
+        </div>
+
+        <h1>
+            A Few Changes.<br>
+            <span>A Better Stay.</span>
+        </h1>
+
+        <p>
+            Every detail makes a difference.
+            Update your property information and make
+            your listing even more inviting for travellers.
+        </p>
+
+    </div>
+
+    <div class="edit-form-card">
+
+        <div class="edit-section-heading">
+            Update Property Details
+        </div>
+
+        <p class="edit-section-subtitle">
+            Make the changes you want to your existing listing.
+        </p>
+
+        <form
+            id="editListingForm"
+            method="POST"
+            action="/listings/<%= listing._id %>?_method=PUT"
+            enctype="multipart/form-data"
+        >
+
+            <!-- PROPERTY NAME -->
+
+            <div class="mb-4">
+
+                <label for="title" class="form-label">
+                    Property Name
+                </label>
+
+                <input
+                    type="text"
+                    id="title"
+                    name="listing[title]"
+                    class="form-control"
+                    value="<%= listing.title %>"
+                    required
+                >
+
+            </div>
+
+            <!-- DESCRIPTION -->
+
+            <div class="mb-4">
+
+                <label for="description" class="form-label">
+                    About This Place
+                </label>
+
+                <textarea
+                    id="description"
+                    name="listing[description]"
+                    class="form-control"
+                    rows="4"
+                    required
+                ><%= listing.description || "" %></textarea>
+
+            </div>
+
+            <!-- CURRENT IMAGES -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Current Property Images
+                </label>
+
+                <div class="edit-current-images">
+
+                    <% if (listing.images && listing.images.length > 0) { %>
+
+                        <% listing.images.forEach((img, index) => { %>
+
+                            <div class="edit-image-item">
+
+                                <img
+                                    src="<%= img.url %>"
+                                    alt="Property image <%= index + 1 %>"
+                                >
+
+                                <p>Image <%= index + 1 %></p>
+
+                            </div>
+
+                        <% }) %>
+
+                    <% } else if (listing.image && listing.image.url) { %>
+
+                        <div class="edit-image-item">
+
+                            <img
+                                src="<%= listing.image.url %>"
+                                alt="Current property image"
+                            >
+
+                            <p>Current image</p>
+
+                        </div>
+
+                    <% } else { %>
+
+                        <p class="edit-upload-help">
+                            No existing property images.
+                        </p>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+            <!-- REPLACEMENT IMAGES -->
+
+            <div class="mb-4">
+
+                <label for="images" class="form-label">
+                    Upload Replacement Images
+                </label>
+
+                <input
+                    type="file"
+                    id="images"
+                    name="images"
+                    class="form-control"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple
+                >
+
+                <p class="edit-upload-help">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    Select up to 10 JPG, PNG or WEBP images.
+                    New uploads will replace your existing gallery.
+                </p>
+
+                <div id="previewSection" style="display:none;">
+
+                    <div class="preview-heading">
+
+                        <h6>New Image Preview</h6>
+
+                        <span class="preview-count" id="previewCount">
+                            0 images selected
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="edit-preview-images"
+                        id="imagePreviewContainer"
+                    ></div>
+
+                </div>
+
+            </div>
+
+            <!-- LEGACY IMAGE URL -->
+
+            <% if (!listing.images || listing.images.length === 0) { %>
+
+                <div class="mb-4">
+
+                    <label for="image" class="form-label">
+                        Or Update Image URL
+                    </label>
+
+                    <input
+                        type="url"
+                        id="image"
+                        name="listing[image][url]"
+                        class="form-control"
+                        value="<%= listing.image ? listing.image.url : '' %>"
+                        placeholder="Enter a new image URL"
+                    >
+
+                </div>
+
+            <% } %>
+
+            <hr class="edit-divider">
+
+            <!-- CATEGORY AND PROPERTY TYPE -->
+
+            <div class="edit-section-heading">
+                Discover Your Stay
+            </div>
+
+            <p class="edit-section-subtitle">
+                Update the category and accommodation type for your property.
+            </p>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-4">
+
+                    <label for="category" class="form-label">
+                        <i class="fa-solid fa-compass me-2" style="color:#D9541E;"></i>
+                        Stay Category
+                    </label>
+
+                    <select
+                        id="category"
+                        name="listing[category]"
+                        class="form-control"
+                        required
+                    >
+
+                        <% const categories = [
+                            "Beach",
+                            "Mountains",
+                            "Countryside",
+                            "Luxury",
+                            "City",
+                            "Camping",
+                            "Lakeside",
+                            "Island",
+                            "Other"
+                        ]; %>
+
+                        <% const currentCategory = listing.category || "Other"; %>
+
+                        <% categories.forEach(category => { %>
+
+                            <option
+                                value="<%= category %>"
+                                <%= currentCategory === category ? "selected" : "" %>
+                            >
+                                <%= category %>
+                            </option>
+
+                        <% }) %>
+
+                    </select>
+
+                    <p class="edit-upload-help">
+                        Choose the experience or destination that best describes your stay.
+                    </p>
+
+                </div>
+
+                <div class="col-md-6 mb-4">
+
+                    <label for="propertyType" class="form-label">
+                        <i class="fa-solid fa-house me-2" style="color:#D9541E;"></i>
+                        Property Type
+                    </label>
+
+                    <select
+                        id="propertyType"
+                        name="listing[propertyType]"
+                        class="form-control"
+                        required
+                    >
+
+                        <% const propertyTypes = [
+                            "Entire Home",
+                            "Apartment",
+                            "Villa",
+                            "Cottage",
+                            "Hotel",
+                            "Guesthouse",
+                            "Cabin",
+                            "Other"
+                        ]; %>
+
+                        <% const currentPropertyType = listing.propertyType || "Other"; %>
+
+                        <% propertyTypes.forEach(type => { %>
+
+                            <option
+                                value="<%= type %>"
+                                <%= currentPropertyType === type ? "selected" : "" %>
+                            >
+                                <%= type %>
+                            </option>
+
+                        <% }) %>
+
+                    </select>
+
+                    <p class="edit-upload-help">
+                        Select the kind of accommodation guests will be booking.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr class="edit-divider">
+
+            <!-- PRICING AND LOCATION -->
+
+            <div class="edit-section-heading">
+                Pricing & Location
+            </div>
+
+            <p class="edit-section-subtitle">
+                Keep your property information accurate and up to date.
+            </p>
+
+            <div class="mb-4">
+
+                <label for="price" class="form-label">
+                    Price Per Night (₹)
+                </label>
+
+                <input
+                    type="number"
+                    id="price"
+                    name="listing[price]"
+                    class="form-control"
+                    value="<%= listing.price %>"
+                    min="0"
+                    step="1"
+                    required
+                >
+
+            </div>
+
+            <div class="row">
+
+                <div class="mb-4 col-md-5">
+
+                    <label for="country" class="form-label">
+                        Country
+                    </label>
+
+                    <input
+                        type="text"
+                        id="country"
+                        name="listing[country]"
+                        class="form-control"
+                        value="<%= listing.country || '' %>"
+                        required
+                    >
+
+                </div>
+
+                <div class="mb-4 col-md-7">
+
+                    <label for="location" class="form-label">
+                        City / Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="listing[location]"
+                        class="form-control"
+                        value="<%= listing.location || '' %>"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- FORM FOOTER -->
+
+            <div class="edit-form-footer">
+
+                <p class="edit-note">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Your changes will be saved to your listing.
+                </p>
+
+                <div class="edit-actions">
+
+                    <a
+                        href="/listings/<%= listing._id %>"
+                        class="cancel-edit-btn"
+                    >
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="save-changes-btn">
+                        <i class="fa-solid fa-check"></i>
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    const imageInput = document.getElementById("images");
+    const previewContainer = document.getElementById("imagePreviewContainer");
+    const previewSection = document.getElementById("previewSection");
+    const previewCount = document.getElementById("previewCount");
+
+    let selectedFiles = [];
+    let previewObjectURLs = [];
+
+    function clearPreviewURLs() {
+        previewObjectURLs.forEach((url) => {
+            URL.revokeObjectURL(url);
+        });
+
+        previewObjectURLs = [];
+    }
+
+    function updateFileInput() {
+        const dataTransfer = new DataTransfer();
+
+        selectedFiles.forEach((file) => {
+            dataTransfer.items.add(file);
+        });
+
+        imageInput.files = dataTransfer.files;
+    }
+
+    function renderImagePreviews() {
+        clearPreviewURLs();
+
+        previewContainer.innerHTML = "";
+
+        if (selectedFiles.length === 0) {
+            previewSection.style.display = "none";
+            return;
+        }
+
+        previewSection.style.display = "block";
+
+        previewCount.textContent =
+            `${selectedFiles.length} image${selectedFiles.length === 1 ? "" : "s"} selected`;
+
+        selectedFiles.forEach((file, index) => {
+
+            const objectURL = URL.createObjectURL(file);
+
+            previewObjectURLs.push(objectURL);
+
+            const previewItem = document.createElement("div");
+            previewItem.className = "edit-preview-item";
+
+            const image = document.createElement("img");
+            image.src = objectURL;
+            image.alt = `Selected image ${index + 1}`;
+
+            const filename = document.createElement("p");
+            filename.textContent = file.name;
+            filename.title = file.name;
+
+            const removeButton = document.createElement("button");
+            removeButton.type = "button";
+            removeButton.className = "remove-preview-btn";
+            removeButton.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            removeButton.setAttribute("aria-label", `Remove ${file.name}`);
+
+            removeButton.addEventListener("click", () => {
+                selectedFiles.splice(index, 1);
+
+                updateFileInput();
+                renderImagePreviews();
+            });
+
+            previewItem.appendChild(image);
+            previewItem.appendChild(filename);
+            previewItem.appendChild(removeButton);
+
+            previewContainer.appendChild(previewItem);
+        });
+    }
+
+    imageInput.addEventListener("change", function () {
+
+        const files = Array.from(this.files);
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+        ];
+
+        if (files.length > 10) {
+            alert("You can select a maximum of 10 images.");
+            this.value = "";
+            selectedFiles = [];
+            renderImagePreviews();
+            return;
+        }
+
+        const invalidFile = files.find(
+            (file) => !allowedTypes.includes(file.type)
+        );
+
+        if (invalidFile) {
+            alert("Only JPG, PNG and WEBP images are allowed.");
+            this.value = "";
+            selectedFiles = [];
+            renderImagePreviews();
+            return;
+        }
+
+        const oversizedFile = files.find(
+            (file) => file.size > 5 * 1024 * 1024
+        );
+
+        if (oversizedFile) {
+            alert("Each image must be smaller than 5 MB.");
+            this.value = "";
+            selectedFiles = [];
+            renderImagePreviews();
+            return;
+        }
+
+        selectedFiles = files;
+
+        renderImagePreviews();
+    });
+
+    document.getElementById("editListingForm").addEventListener(
+        "submit",
+        function () {
+            updateFileInput();
+        }
+    );
+
+    window.addEventListener("beforeunload", clearPreviewURLs);
+</script>

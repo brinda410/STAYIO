@@ -1,0 +1,918 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+    .new-listing-page {
+        max-width: 1050px;
+        margin: 35px auto 75px;
+    }
+
+    .listing-heading {
+        margin-bottom: 30px;
+    }
+
+    .listing-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #D9541E;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+    }
+
+    .listing-eyebrow::before {
+        content: "";
+        width: 28px;
+        height: 2px;
+        background: #D9541E;
+    }
+
+    .listing-heading h1 {
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(32px, 5vw, 49px);
+        font-weight: 800;
+        letter-spacing: -2px;
+        line-height: 1.15;
+        margin-bottom: 13px;
+    }
+
+    .listing-heading h1 span {
+        color: #D9541E;
+    }
+
+    .listing-heading p {
+        color: #777064;
+        font-size: 15px;
+        line-height: 1.7;
+        max-width: 570px;
+        margin: 0;
+    }
+
+    .listing-form-card {
+        background: #FAF7F0;
+        border: 1px solid #E5DCCC;
+        border-radius: 20px;
+        padding: 38px 42px;
+        box-shadow: 0 12px 35px rgba(17, 17, 17, 0.045);
+    }
+
+    .form-section-heading {
+        font-family: 'Manrope', sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
+
+    .form-section-subtitle {
+        font-size: 13px;
+        color: #8A8276;
+        margin-bottom: 25px;
+    }
+
+    .new-listing-page .form-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #29251F;
+        margin-bottom: 9px;
+    }
+
+    .new-listing-page .form-control {
+        min-height: 51px;
+        border: 1px solid #DED4C5;
+        border-radius: 10px;
+        background: #FFFDF8;
+        padding: 13px 16px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        color: #111111;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .new-listing-page textarea.form-control {
+        min-height: 125px;
+        resize: vertical;
+    }
+
+    .new-listing-page .form-control::placeholder {
+        color: #AAA193;
+    }
+
+    .new-listing-page .form-control:focus {
+        background: #FFFFFF;
+        border-color: #D9541E;
+        box-shadow: 0 0 0 4px rgba(217, 84, 30, 0.10);
+        outline: none;
+    }
+
+    .new-listing-page input[type="file"].form-control {
+        padding: 10px 13px;
+        cursor: pointer;
+    }
+
+    .new-listing-page input[type="file"]::file-selector-button {
+        border: none;
+        background: #111111;
+        color: #FFFFFF;
+        padding: 8px 13px;
+        border-radius: 7px;
+        margin-right: 12px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .upload-help {
+        color: #8A8276;
+        font-size: 12px;
+        margin-top: 9px;
+        line-height: 1.6;
+    }
+
+    .upload-help i {
+        color: #D9541E;
+        margin-right: 5px;
+    }
+
+    /* IMAGE PREVIEW */
+
+    .stayio-preview-section {
+        margin-top: 20px;
+    }
+
+    .stayio-preview-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 13px;
+    }
+
+    .stayio-preview-heading {
+        font-family: 'Manrope', sans-serif;
+        font-size: 14px;
+        font-weight: 800;
+        color: #111111;
+        margin: 0;
+    }
+
+    .stayio-preview-count {
+        background: #F3EEE3;
+        color: #D9541E;
+        border: 1px solid #E5DCCC;
+        border-radius: 30px;
+        padding: 5px 11px;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .stayio-preview-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+        gap: 13px;
+    }
+
+    .stayio-preview-card {
+        position: relative;
+        height: 135px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #E9E0D3;
+        border: 1px solid #DED4C5;
+    }
+
+    .stayio-preview-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .stayio-preview-remove {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 30px;
+        height: 30px;
+        border: none;
+        border-radius: 50%;
+        background: #111111;
+        color: #FFFFFF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .stayio-preview-remove:hover {
+        background: #D9541E;
+        transform: scale(1.08);
+    }
+
+    .stayio-preview-filename {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 18px 9px 8px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+        color: #FFFFFF;
+        font-size: 10px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .stayio-preview-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 125px;
+        border: 1px dashed #D5C8B6;
+        border-radius: 12px;
+        background: #FFFDF8;
+        color: #8A8276;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .stayio-preview-empty i {
+        font-size: 25px;
+        color: #D9541E;
+        margin-bottom: 10px;
+    }
+
+    .stayio-preview-empty p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .stayio-upload-message {
+        font-size: 12px;
+        margin-top: 10px;
+        color: #D9541E;
+        font-weight: 600;
+        min-height: 18px;
+    }
+
+    .form-divider {
+        border: 0;
+        border-top: 1px solid #E9E0D3;
+        margin: 27px 0;
+        opacity: 1;
+    }
+
+    .listing-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        min-height: 51px;
+        padding: 0 27px;
+        border: 1px solid #D9541E;
+        border-radius: 10px;
+        background: #D9541E;
+        color: #FFFFFF;
+        font-family: 'Manrope', sans-serif;
+        font-size: 14px;
+        font-weight: 800;
+        transition: all 0.25s ease;
+    }
+
+    .listing-submit:hover {
+        background: #111111;
+        border-color: #111111;
+        color: #FFFFFF;
+        transform: translateY(-2px);
+        box-shadow: 0 7px 18px rgba(17, 17, 17, 0.15);
+    }
+
+    .listing-submit i {
+        font-size: 13px;
+    }
+
+    .listing-form-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+    }
+
+    .listing-form-note {
+        color: #888073;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .listing-form-note i {
+        color: #D9541E;
+        margin-right: 5px;
+    }
+
+    @media (max-width: 768px) {
+        .new-listing-page {
+            margin: 20px auto 45px;
+        }
+
+        .listing-form-card {
+            padding: 27px 22px;
+            border-radius: 15px;
+        }
+
+        .listing-heading h1 {
+            letter-spacing: -1.3px;
+        }
+
+        .stayio-preview-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 480px) {
+        .listing-form-card {
+            padding: 23px 17px;
+        }
+
+        .listing-form-footer {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .listing-submit {
+            width: 100%;
+        }
+
+        .stayio-preview-card {
+            height: 115px;
+        }
+    }
+</style>
+
+<div class="new-listing-page">
+
+    <!-- PAGE HEADING -->
+    <div class="listing-heading">
+
+        <div class="listing-eyebrow">
+            Become a Host
+        </div>
+
+        <h1>
+            Every stay has<br>
+            a story. <span>Share yours.</span>
+        </h1>
+
+        <p>
+            Have a beautiful space worth discovering?
+            Bring it to STAYIO and help travellers find
+            their next favourite place to stay.
+        </p>
+
+    </div>
+
+    <!-- LISTING FORM -->
+    <div class="listing-form-card">
+
+        <div class="form-section-heading">
+            Property Details
+        </div>
+
+        <p class="form-section-subtitle">
+            Tell us a little about the place you're sharing.
+        </p>
+
+        <form
+            id="stayioNewListingForm"
+            method="POST"
+            action="/listings"
+            enctype="multipart/form-data"
+        >
+
+            <!-- TITLE -->
+            <div class="mb-4">
+
+                <label for="title" class="form-label">
+                    Property Name
+                </label>
+
+                <input
+                    type="text"
+                    id="title"
+                    name="listing[title]"
+                    class="form-control"
+                    placeholder="e.g. A peaceful villa by the beach"
+                    required
+                >
+
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="mb-4">
+
+                <label for="description" class="form-label">
+                    About This Place
+                </label>
+
+                <textarea
+                    id="description"
+                    name="listing[description]"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Describe what makes your place special..."
+                    required
+                ></textarea>
+
+            </div>
+
+            <!-- PROPERTY IMAGES -->
+            <div class="mb-4">
+
+                <label for="images" class="form-label">
+                    Property Images
+                </label>
+
+                <input
+                    type="file"
+                    id="images"
+                    name="images"
+                    class="form-control"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple
+                >
+
+                <p class="upload-help">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    Select multiple property photos. JPG, PNG and WEBP formats are supported.
+                    You can select more images later too.
+                </p>
+
+                <!-- IMAGE PREVIEW -->
+                <div class="stayio-preview-section">
+
+                    <div class="stayio-preview-header">
+
+                        <h6 class="stayio-preview-heading">
+                            Selected Images
+                        </h6>
+
+                        <span
+                            id="stayioPreviewCount"
+                            class="stayio-preview-count"
+                        >
+                            0 / 10 images
+                        </span>
+
+                    </div>
+
+                    <div
+                        id="stayioPreviewGrid"
+                        class="stayio-preview-grid"
+                    ></div>
+
+                    <div
+                        id="stayioPreviewEmpty"
+                        class="stayio-preview-empty"
+                    >
+
+                        <i class="fa-regular fa-images"></i>
+
+                        <p>
+                            Your selected property photos will appear here.
+                        </p>
+
+                    </div>
+
+                    <div
+                        id="stayioUploadMessage"
+                        class="stayio-upload-message"
+                        aria-live="polite"
+                    ></div>
+
+                </div>
+
+            </div>
+
+            <!-- IMAGE URL -->
+            <div class="mb-4">
+
+                <label for="image" class="form-label">
+                    Or Use an Existing Image URL
+                </label>
+
+                <input
+                    type="url"
+                    id="image"
+                    name="listing[image][url]"
+                    class="form-control"
+                    placeholder="https://example.com/your-property-image.jpg"
+                >
+
+                <p class="upload-help">
+                    Optional. You can upload photos above or provide an existing image URL.
+                </p>
+
+            </div>
+
+            <hr class="form-divider">
+
+            <!-- CATEGORY AND PROPERTY TYPE -->
+            <div class="form-section-heading">
+                Discover Your Stay
+            </div>
+
+            <p class="form-section-subtitle">
+                Help travellers discover your property through STAYIO's categories.
+            </p>
+
+            <div class="row">
+
+                <!-- CATEGORY -->
+                <div class="col-md-6 mb-4">
+
+                    <label for="category" class="form-label">
+                        <i class="fa-solid fa-compass me-2" style="color:#D9541E;"></i>
+                        Stay Category
+                    </label>
+
+                    <select
+                        id="category"
+                        name="listing[category]"
+                        class="form-control"
+                        required
+                    >
+
+                        <option value="Other" selected>
+                            Select a category
+                        </option>
+
+                        <option value="Beach">🏖️ Beach</option>
+                        <option value="Mountains">🏔️ Mountains</option>
+                        <option value="Countryside">🌿 Countryside</option>
+                        <option value="Luxury">✨ Luxury</option>
+                        <option value="City">🌆 City</option>
+                        <option value="Camping">⛺ Camping</option>
+                        <option value="Lakeside">🌊 Lakeside</option>
+                        <option value="Island">🏝️ Island</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                    <p class="upload-help">
+                        Choose the experience or destination that best describes your stay.
+                    </p>
+
+                </div>
+
+                <!-- PROPERTY TYPE -->
+                <div class="col-md-6 mb-4">
+
+                    <label for="propertyType" class="form-label">
+                        <i class="fa-solid fa-house me-2" style="color:#D9541E;"></i>
+                        Property Type
+                    </label>
+
+                    <select
+                        id="propertyType"
+                        name="listing[propertyType]"
+                        class="form-control"
+                        required
+                    >
+
+                        <option value="Other" selected>
+                            Select property type
+                        </option>
+
+                        <option value="Entire Home">Entire Home</option>
+                        <option value="Apartment">Apartment</option>
+                        <option value="Villa">Villa</option>
+                        <option value="Cottage">Cottage</option>
+                        <option value="Hotel">Hotel</option>
+                        <option value="Guesthouse">Guesthouse</option>
+                        <option value="Cabin">Cabin</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                    <p class="upload-help">
+                        Select the kind of accommodation guests will be booking.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr class="form-divider">
+
+            <!-- PRICING AND LOCATION -->
+            <div class="form-section-heading">
+                Pricing & Location
+            </div>
+
+            <p class="form-section-subtitle">
+                Help guests know where your property is and what it costs.
+            </p>
+
+            <!-- PRICE -->
+            <div class="mb-4">
+
+                <label for="price" class="form-label">
+                    Price Per Night (₹)
+                </label>
+
+                <input
+                    type="number"
+                    id="price"
+                    name="listing[price]"
+                    class="form-control"
+                    placeholder="Enter your nightly price"
+                    min="0"
+                    step="1"
+                    required
+                >
+
+            </div>
+
+            <!-- COUNTRY AND LOCATION -->
+            <div class="row">
+
+                <div class="mb-4 col-md-5">
+
+                    <label for="country" class="form-label">
+                        Country
+                    </label>
+
+                    <input
+                        type="text"
+                        id="country"
+                        name="listing[country]"
+                        class="form-control"
+                        placeholder="e.g. India"
+                        required
+                    >
+
+                </div>
+
+                <div class="mb-4 col-md-7">
+
+                    <label for="location" class="form-label">
+                        City / Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="listing[location]"
+                        class="form-control"
+                        placeholder="e.g. Goa, Bengaluru, Paris"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- SUBMIT -->
+            <div class="listing-form-footer">
+
+                <p class="listing-form-note">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Your listing will be ready to share after submission.
+                </p>
+
+                <button type="submit" class="listing-submit">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Publish Your Listing
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- STAYIO IMAGE PREVIEW SCRIPT -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const imageInput = document.getElementById("images");
+    const previewGrid = document.getElementById("stayioPreviewGrid");
+    const previewEmpty = document.getElementById("stayioPreviewEmpty");
+    const previewCount = document.getElementById("stayioPreviewCount");
+    const uploadMessage = document.getElementById("stayioUploadMessage");
+    const listingForm = document.getElementById("stayioNewListingForm");
+
+    if (!imageInput || !previewGrid) return;
+
+    const MAX_IMAGES = 10;
+    const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    let selectedFiles = [];
+    let objectUrls = [];
+
+    function clearObjectUrls() {
+
+        objectUrls.forEach(url => URL.revokeObjectURL(url));
+
+        objectUrls = [];
+
+    }
+
+    function updateInputFiles() {
+
+        const dataTransfer = new DataTransfer();
+
+        selectedFiles.forEach(file => {
+            dataTransfer.items.add(file);
+        });
+
+        imageInput.files = dataTransfer.files;
+
+    }
+
+    function renderPreviews() {
+
+        clearObjectUrls();
+
+        previewGrid.innerHTML = "";
+
+        previewCount.textContent =
+            `${selectedFiles.length} / ${MAX_IMAGES} images`;
+
+        previewEmpty.style.display =
+            selectedFiles.length === 0 ? "flex" : "none";
+
+        selectedFiles.forEach((file, index) => {
+
+            const card = document.createElement("div");
+
+            card.className = "stayio-preview-card";
+
+            const image = document.createElement("img");
+
+            const objectUrl = URL.createObjectURL(file);
+
+            objectUrls.push(objectUrl);
+
+            image.src = objectUrl;
+
+            image.alt = `Selected property image ${index + 1}`;
+
+            const filename = document.createElement("div");
+
+            filename.className = "stayio-preview-filename";
+
+            filename.textContent = file.name;
+
+            const removeButton = document.createElement("button");
+
+            removeButton.type = "button";
+
+            removeButton.className = "stayio-preview-remove";
+
+            removeButton.setAttribute(
+                "aria-label",
+                `Remove ${file.name}`
+            );
+
+            removeButton.innerHTML =
+                '<i class="fa-solid fa-xmark"></i>';
+
+            removeButton.addEventListener("click", function () {
+
+                selectedFiles.splice(index, 1);
+
+                updateInputFiles();
+
+                renderPreviews();
+
+                uploadMessage.textContent = "";
+
+            });
+
+            card.appendChild(image);
+
+            card.appendChild(filename);
+
+            card.appendChild(removeButton);
+
+            previewGrid.appendChild(card);
+
+        });
+
+    }
+
+    imageInput.addEventListener("change", function () {
+
+        const newlySelectedFiles = Array.from(imageInput.files);
+
+        let messages = [];
+
+        newlySelectedFiles.forEach(file => {
+
+            if (!allowedTypes.includes(file.type)) {
+
+                messages.push(
+                    `${file.name}: Unsupported image format.`
+                );
+
+                return;
+
+            }
+
+            if (file.size > MAX_FILE_SIZE) {
+
+                messages.push(
+                    `${file.name}: File exceeds the 5 MB limit.`
+                );
+
+                return;
+
+            }
+
+            if (selectedFiles.length >= MAX_IMAGES) {
+
+                messages.push(
+                    `Maximum ${MAX_IMAGES} images are allowed.`
+                );
+
+                return;
+
+            }
+
+            const alreadyAdded = selectedFiles.some(existingFile =>
+
+                existingFile.name === file.name &&
+                existingFile.size === file.size &&
+                existingFile.lastModified === file.lastModified
+
+            );
+
+            if (!alreadyAdded) {
+
+                selectedFiles.push(file);
+
+            }
+
+        });
+
+        updateInputFiles();
+
+        renderPreviews();
+
+        uploadMessage.textContent = messages.join(" ");
+
+    });
+
+    listingForm.addEventListener("submit", function (event) {
+
+        if (selectedFiles.length > MAX_IMAGES) {
+
+            event.preventDefault();
+
+            uploadMessage.textContent =
+                `You can upload a maximum of ${MAX_IMAGES} images.`;
+
+            return;
+
+        }
+
+        for (const file of selectedFiles) {
+
+            if (file.size > MAX_FILE_SIZE) {
+
+                event.preventDefault();
+
+                uploadMessage.textContent =
+                    `${file.name} exceeds the 5 MB upload limit.`;
+
+                return;
+
+            }
+
+        }
+
+    });
+
+    window.addEventListener("beforeunload", clearObjectUrls);
+
+    renderPreviews();
+
+});
+</script>

@@ -1,0 +1,420 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+    .booking-page {
+        background: #F3EEE3;
+        min-height: 75vh;
+        padding: 45px 0 70px;
+        color: #111;
+    }
+
+    .booking-heading h1 {
+        font-family: "Manrope", sans-serif;
+        font-weight: 800;
+        font-size: clamp(2rem, 4vw, 2.7rem);
+    }
+
+    .booking-heading p {
+        color: #777168;
+    }
+
+    .booking-card,
+    .property-preview {
+        background: #fffdf8;
+        border: 1px solid rgba(17,17,17,.08);
+        border-radius: 20px;
+        padding: 26px;
+        box-shadow: 0 10px 30px rgba(17,17,17,.05);
+    }
+
+    .property-preview img {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+        border-radius: 14px;
+        margin-bottom: 17px;
+    }
+
+    .property-preview h3 {
+        font-family: "Manrope", sans-serif;
+        font-weight: 800;
+        font-size: 1.3rem;
+    }
+
+    .property-location {
+        color: #777168;
+        font-size: .9rem;
+    }
+
+    .nightly-price {
+        color: #D9541E;
+        font-size: 1.3rem;
+        font-weight: 800;
+    }
+
+    .booking-input {
+        width: 100%;
+        border: 1px solid #ded7ca;
+        background: #fff;
+        border-radius: 10px;
+        padding: 12px 13px;
+        color: #111;
+    }
+
+    .booking-input:focus {
+        outline: none;
+        border-color: #D9541E;
+        box-shadow: 0 0 0 3px rgba(217,84,30,.1);
+    }
+
+    .form-label {
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .price-summary {
+        background: #F3EEE3;
+        border-radius: 14px;
+        padding: 20px;
+        margin-top: 25px;
+    }
+
+    .price-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 10px;
+        color: #5f594f;
+    }
+
+    .price-total {
+        border-top: 1px solid #d8d0c2;
+        padding-top: 13px;
+        margin-top: 13px;
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #111;
+    }
+
+    .price-total strong {
+        color: #D9541E;
+    }
+
+    .btn-booking {
+        display: block;
+        width: 100%;
+        border: none;
+        border-radius: 10px;
+        background: #D9541E;
+        color: white;
+        padding: 14px;
+        font-weight: 800;
+        margin-top: 22px;
+        transition: .2s ease;
+    }
+
+    .btn-booking:hover {
+        background: #b94316;
+    }
+
+    .booking-note {
+        background: #f7eee3;
+        border-left: 4px solid #D9541E;
+        border-radius: 8px;
+        padding: 14px;
+        font-size: .88rem;
+        color: #665d52;
+        margin-top: 18px;
+    }
+
+    .back-link {
+        color: #111;
+        text-decoration: none;
+        font-weight: 700;
+        display: inline-block;
+        margin-bottom: 20px;
+    }
+
+    .back-link:hover {
+        color: #D9541E;
+    }
+
+    @media(max-width: 767px) {
+        .booking-card {
+            padding: 19px;
+        }
+
+        .property-preview {
+            margin-top: 25px;
+        }
+    }
+</style>
+
+<div class="booking-page">
+    <div class="container">
+
+        <a href="/listings/<%= listing._id %>" class="back-link">
+            <i class="fa-solid fa-arrow-left me-2"></i>
+            Back to property
+        </a>
+
+        <div class="booking-heading mb-4">
+            <h1>Request Your Stay</h1>
+            <p>Choose your dates and send a reservation request to the host.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-7">
+                <div class="booking-card">
+
+                    <h4 class="fw-bold mb-4">Your trip details</h4>
+
+                    <form action="/reservations" method="POST" id="reservationForm">
+
+                        <input type="hidden" name="listingId" value="<%= listing._id %>">
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label for="checkIn" class="form-label">Check-in</label>
+                                <input
+                                    type="date"
+                                    id="checkIn"
+                                    name="checkIn"
+                                    class="booking-input"
+                                    required
+                                >
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="checkOut" class="form-label">Check-out</label>
+                                <input
+                                    type="date"
+                                    id="checkOut"
+                                    name="checkOut"
+                                    class="booking-input"
+                                    required
+                                >
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="guests" class="form-label">Number of guests</label>
+                                <input
+                                    type="number"
+                                    id="guests"
+                                    name="guests"
+                                    class="booking-input"
+                                    min="1"
+                                    max="30"
+                                    value="1"
+                                    required
+                                >
+                                <small class="text-muted">Maximum 30 guests.</small>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="guestMessage" class="form-label">
+                                    Message to host
+                                    <span class="text-muted fw-normal">(optional)</span>
+                                </label>
+
+                                <textarea
+                                    id="guestMessage"
+                                    name="guestMessage"
+                                    class="booking-input"
+                                    rows="4"
+                                    maxlength="500"
+                                    placeholder="Introduce yourself or share details about your stay..."
+                                ></textarea>
+                            </div>
+
+                        </div>
+
+                        <div class="price-summary">
+
+                            <h5 class="fw-bold mb-3">Price breakdown</h5>
+
+                            <div class="price-row">
+                                <span>
+                                    ₹<%= Number(listing.price).toLocaleString("en-IN") %>
+                                    × <span id="nightCount">0</span> nights
+                                </span>
+                                <strong id="subtotal">₹0</strong>
+                            </div>
+
+                            <div class="price-row">
+                                <span>Additional fees</span>
+                                <strong>₹0</strong>
+                            </div>
+
+                            <div class="price-row price-total">
+                                <span>Estimated total</span>
+                                <strong id="totalPrice">₹0</strong>
+                            </div>
+
+                            <small class="text-muted">
+                                Calculated using the property's listed nightly price.
+                            </small>
+
+                        </div>
+
+                        <div class="booking-note">
+                            <i class="fa-solid fa-circle-info me-1"></i>
+                            This sends a reservation request to the host. Dates are subject
+                            to availability and host confirmation. No payment is collected
+                            through STAYIO.
+                        </div>
+
+                        <button type="submit" class="btn-booking">
+                            <i class="fa-solid fa-calendar-check me-2"></i>
+                            Send Reservation Request
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="property-preview">
+
+                    <img
+                        src="<%= listing.images && listing.images.length > 0 ? listing.images[0].url : listing.image.url %>"
+                        alt="<%= listing.title %>"
+                    >
+
+                    <h3><%= listing.title %></h3>
+
+                    <p class="property-location">
+                        <i class="fa-solid fa-location-dot me-1"></i>
+                        <%= listing.location %>, <%= listing.country %>
+                    </p>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-muted">Price per night</span>
+                        <span class="nightly-price">
+                            ₹<%= Number(listing.price).toLocaleString("en-IN") %>
+                        </span>
+                    </div>
+
+                    <div class="mt-3 small text-muted">
+                        <i class="fa-solid fa-shield-halved me-1"></i>
+                        Your reservation request will be processed through STAYIO.
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    var checkIn = document.getElementById("checkIn");
+    var checkOut = document.getElementById("checkOut");
+    var nightCount = document.getElementById("nightCount");
+    var subtotal = document.getElementById("subtotal");
+    var totalPrice = document.getElementById("totalPrice");
+    var form = document.getElementById("reservationForm");
+
+    var pricePerNight = Number("<%= Number(listing.price) || 0 %>");
+
+    function getLocalDate() {
+        var date = new Date();
+
+        var year = date.getFullYear();
+        var month = String(date.getMonth() + 1).padStart(2, "0");
+        var day = String(date.getDate()).padStart(2, "0");
+
+        return year + "-" + month + "-" + day;
+    }
+
+    function formatCurrency(amount) {
+        return "₹" + Number(amount).toLocaleString("en-IN");
+    }
+
+    var today = getLocalDate();
+
+    checkIn.min = today;
+    checkOut.min = today;
+
+    function updatePrice() {
+
+        if (!checkIn.value || !checkOut.value) {
+            nightCount.textContent = "0";
+            subtotal.textContent = "₹0";
+            totalPrice.textContent = "₹0";
+            return;
+        }
+
+        var start = new Date(checkIn.value + "T00:00:00");
+        var end = new Date(checkOut.value + "T00:00:00");
+
+        var difference = end.getTime() - start.getTime();
+        var nights = Math.round(difference / 86400000);
+
+        if (nights <= 0) {
+            nightCount.textContent = "0";
+            subtotal.textContent = "₹0";
+            totalPrice.textContent = "₹0";
+            return;
+        }
+
+        var total = nights * pricePerNight;
+
+        nightCount.textContent = nights;
+        subtotal.textContent = formatCurrency(total);
+        totalPrice.textContent = formatCurrency(total);
+    }
+
+    checkIn.addEventListener("change", function () {
+
+        if (checkIn.value) {
+            checkOut.min = checkIn.value;
+
+            if (checkOut.value && checkOut.value <= checkIn.value) {
+                checkOut.value = "";
+            }
+        }
+
+        updatePrice();
+    });
+
+    checkOut.addEventListener("change", updatePrice);
+
+    form.addEventListener("submit", function (event) {
+
+        var guests = Number(document.getElementById("guests").value);
+
+        if (!checkIn.value || !checkOut.value) {
+            event.preventDefault();
+            alert("Please select both check-in and check-out dates.");
+            return;
+        }
+
+        if (checkIn.value < today) {
+            event.preventDefault();
+            alert("Check-in cannot be in the past.");
+            return;
+        }
+
+        if (checkOut.value <= checkIn.value) {
+            event.preventDefault();
+            alert("Check-out must be after check-in.");
+            return;
+        }
+
+        if (!Number.isInteger(guests) || guests < 1 || guests > 30) {
+            event.preventDefault();
+            alert("Please enter a guest count between 1 and 30.");
+        }
+
+    });
+
+});
+</script>

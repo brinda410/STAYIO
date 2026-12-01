@@ -1,0 +1,502 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="recent-page">
+
+    <!-- PAGE HEADER -->
+    <section class="recent-hero">
+        <div>
+            <span class="recent-eyebrow">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                YOUR DISCOVERY HISTORY
+            </span>
+
+            <h1>Recently Viewed <span>Stays.</span></h1>
+
+            <p>
+                Pick up where you left off. Revisit the places
+                that caught your attention.
+            </p>
+        </div>
+
+        <% if (recentlyViewed.length > 0) { %>
+            <form action="/recently-viewed/clear" method="POST"
+                  onsubmit="return confirm('Clear your recently viewed stays?');">
+                <button type="submit" class="clear-history-btn">
+                    <i class="fa-regular fa-trash-can"></i>
+                    Clear History
+                </button>
+            </form>
+        <% } %>
+    </section>
+
+    <!-- RESULTS COUNT -->
+    <% if (recentlyViewed.length > 0) { %>
+        <div class="recent-results">
+            <span>
+                <strong><%= recentlyViewed.length %></strong>
+                <%= recentlyViewed.length === 1 ? "stay" : "stays" %> viewed
+            </span>
+
+            <span class="recent-order">
+                <i class="fa-solid fa-arrow-down-wide-short"></i>
+                Most recent first
+            </span>
+        </div>
+
+        <!-- LISTING GRID -->
+        <div class="row g-4 recent-grid">
+
+            <% recentlyViewed.forEach((listing, index) => { %>
+
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+
+                    <article class="recent-card">
+
+                        <a href="/listings/<%= listing._id %>"
+                           class="recent-image-link">
+
+                            <div class="recent-image-wrapper">
+
+                                <img
+                                    src="<%= listing.images && listing.images.length > 0
+                                        ? listing.images[0].url
+                                        : listing.image?.url || 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6' %>"
+                                    alt="<%= listing.title %>"
+                                    class="recent-image"
+                                    loading="lazy"
+                                >
+
+                                <span class="recent-badge">
+                                    <i class="fa-solid fa-clock"></i>
+                                    Recently viewed
+                                </span>
+
+                                <span class="recent-number">
+                                    #<%= index + 1 %>
+                                </span>
+
+                            </div>
+
+                        </a>
+
+                        <div class="recent-card-content">
+
+                            <div class="recent-location">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <%= listing.location %>, <%= listing.country %>
+                            </div>
+
+                            <a href="/listings/<%= listing._id %>"
+                               class="recent-title">
+                                <%= listing.title %>
+                            </a>
+
+                            <div class="recent-tags">
+                                <span>
+                                    <%= listing.category || "Stay" %>
+                                </span>
+
+                                <span>
+                                    <%= listing.propertyType || "Property" %>
+                                </span>
+                            </div>
+
+                            <div class="recent-card-bottom">
+                                <div class="recent-price">
+                                    <strong>
+                                        ₹<%= Number(listing.price).toLocaleString("en-IN") %>
+                                    </strong>
+                                    <span>/ night</span>
+                                </div>
+
+                                <a href="/listings/<%= listing._id %>"
+                                   class="recent-view-btn"
+                                   aria-label="View <%= listing.title %>">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            <% }); %>
+
+        </div>
+
+    <% } else { %>
+
+        <!-- EMPTY STATE -->
+        <section class="recent-empty">
+
+            <div class="empty-icon">
+                <i class="fa-regular fa-clock"></i>
+            </div>
+
+            <span class="empty-eyebrow">NOTHING HERE YET</span>
+
+            <h2>Your next favourite stay is waiting.</h2>
+
+            <p>
+                Properties you explore will appear here, making it
+                easy to come back and compare your favourites.
+            </p>
+
+            <a href="/listings" class="explore-empty-btn">
+                Explore Stays
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </section>
+
+    <% } %>
+
+</div>
+
+<style>
+
+/* ========================================
+   RECENTLY VIEWED — STAYIO
+======================================== */
+
+.recent-page {
+    background: #F3EEE3;
+    min-height: 75vh;
+    padding: 55px 5% 90px;
+    color: #111111;
+}
+
+/* HERO */
+
+.recent-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 25px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.recent-eyebrow,
+.empty-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #D9541E;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.recent-hero h1 {
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(34px, 5vw, 53px);
+    font-weight: 850;
+    letter-spacing: -2px;
+    margin: 0 0 12px;
+}
+
+.recent-hero h1 span {
+    color: #D9541E;
+}
+
+.recent-hero p {
+    color: #777064;
+    font-size: 15px;
+    margin: 0;
+    max-width: 550px;
+}
+
+/* CLEAR BUTTON */
+
+.clear-history-btn {
+    border: 1px solid #D8CDBD;
+    background: transparent;
+    color: #6E6258;
+    border-radius: 9px;
+    padding: 11px 17px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.clear-history-btn:hover {
+    background: #111111;
+    color: #FFFFFF;
+    border-color: #111111;
+}
+
+/* RESULTS */
+
+.recent-results {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #DDD3C4;
+    border-bottom: 1px solid #DDD3C4;
+    padding: 16px 0;
+    margin-bottom: 28px;
+    color: #777064;
+    font-size: 13px;
+}
+
+.recent-results strong {
+    color: #111111;
+    font-size: 15px;
+}
+
+.recent-order {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* PROPERTY CARD */
+
+.recent-card {
+    height: 100%;
+    background: #FFFFFF;
+    border: 1px solid #E9E1D5;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.recent-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(17, 17, 17, 0.09);
+}
+
+.recent-image-link {
+    display: block;
+    text-decoration: none;
+}
+
+.recent-image-wrapper {
+    position: relative;
+    height: 215px;
+    overflow: hidden;
+    background: #E9E1D5;
+}
+
+.recent-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.recent-card:hover .recent-image {
+    transform: scale(1.06);
+}
+
+.recent-badge {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    background: rgba(243, 238, 227, 0.95);
+    color: #111111;
+    border-radius: 30px;
+    padding: 7px 11px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.recent-badge i {
+    color: #D9541E;
+    margin-right: 4px;
+}
+
+.recent-number {
+    position: absolute;
+    right: 13px;
+    bottom: 13px;
+    background: #111111;
+    color: #FFFFFF;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+/* CARD CONTENT */
+
+.recent-card-content {
+    padding: 19px;
+}
+
+.recent-location {
+    color: #8B8175;
+    font-size: 11px;
+    margin-bottom: 9px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.recent-location i {
+    color: #D9541E;
+    margin-right: 5px;
+}
+
+.recent-title {
+    display: block;
+    color: #111111;
+    font-family: "Manrope", sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.4;
+    text-decoration: none;
+    margin-bottom: 13px;
+    overflow-wrap: anywhere;
+}
+
+.recent-title:hover {
+    color: #D9541E;
+}
+
+.recent-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 19px;
+}
+
+.recent-tags span {
+    background: #F3EEE3;
+    color: #6D6257;
+    border-radius: 5px;
+    padding: 6px 9px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.recent-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #EEE8DE;
+    padding-top: 14px;
+}
+
+.recent-price strong {
+    font-size: 18px;
+    font-weight: 850;
+}
+
+.recent-price span {
+    color: #8B8175;
+    font-size: 11px;
+}
+
+.recent-view-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #D9541E;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.recent-view-btn:hover {
+    background: #111111;
+    color: #FFFFFF;
+    transform: rotate(45deg);
+}
+
+/* EMPTY STATE */
+
+.recent-empty {
+    max-width: 650px;
+    margin: 65px auto;
+    text-align: center;
+    padding: 55px 25px;
+    background: #FFFFFF;
+    border: 1px solid #E9E1D5;
+    border-radius: 20px;
+}
+
+.empty-icon {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    background: #F3EEE3;
+    color: #D9541E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.recent-empty h2 {
+    font-family: "Manrope", sans-serif;
+    font-size: 26px;
+    font-weight: 850;
+    margin: 8px 0 12px;
+}
+
+.recent-empty p {
+    color: #81786D;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 450px;
+    margin: 0 auto 25px;
+}
+
+.explore-empty-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #D9541E;
+    color: #FFFFFF;
+    padding: 13px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    transition: 0.25s ease;
+}
+
+.explore-empty-btn:hover {
+    background: #111111;
+    color: #FFFFFF;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 576px) {
+    .recent-page {
+        padding: 35px 5% 65px;
+    }
+
+    .recent-hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .recent-results {
+        font-size: 11px;
+    }
+
+    .recent-empty {
+        padding: 40px 18px;
+        margin: 35px auto;
+    }
+
+    .recent-empty h2 {
+        font-size: 22px;
+    }
+}
+
+</style>

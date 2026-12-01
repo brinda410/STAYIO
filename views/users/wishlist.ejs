@@ -1,0 +1,457 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+    .wishlist-page {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 35px 20px 80px;
+        color: #111111;
+        font-family: "DM Sans", sans-serif;
+    }
+
+    /* HEADER */
+
+    .wishlist-header {
+        margin-bottom: 38px;
+    }
+
+    .wishlist-eyebrow {
+        color: #D9541E;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .wishlist-title {
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(32px, 5vw, 48px);
+        font-weight: 800;
+        letter-spacing: -2px;
+        margin: 0 0 10px;
+    }
+
+    .wishlist-subtitle {
+        color: #77736D;
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .wishlist-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 30px;
+        height: 30px;
+        padding: 0 10px;
+        margin-left: 9px;
+        border-radius: 50px;
+        background: #D9541E;
+        color: white;
+        font-size: 13px;
+        font-weight: 800;
+        vertical-align: middle;
+        letter-spacing: 0;
+    }
+
+    /* WISHLIST GRID */
+
+    .wishlist-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 30px 24px;
+    }
+
+    .wishlist-card {
+        min-width: 0;
+        background: #FFFFFF;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(17, 17, 17, 0.07);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .wishlist-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 35px rgba(17, 17, 17, 0.09);
+    }
+
+    .wishlist-image-wrapper {
+        height: 245px;
+        position: relative;
+        overflow: hidden;
+        background: #E8E1D5;
+    }
+
+    .wishlist-image-link {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .wishlist-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .wishlist-card:hover .wishlist-image {
+        transform: scale(1.05);
+    }
+
+    .wishlist-heart {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #FFFFFF;
+        color: #D9541E;
+        border: none;
+        border-radius: 50%;
+        font-size: 17px;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .wishlist-heart:hover {
+        background: #D9541E;
+        color: #FFFFFF;
+        transform: scale(1.08);
+    }
+
+    /* CARD CONTENT */
+
+    .wishlist-card-body {
+        padding: 19px 19px 20px;
+    }
+
+    .wishlist-location {
+        color: #858079;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.7px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+
+    .wishlist-card-title {
+        font-family: "Manrope", sans-serif;
+        font-size: 19px;
+        line-height: 1.4;
+        font-weight: 800;
+        margin: 0 0 12px;
+    }
+
+    .wishlist-card-title a {
+        color: #111111;
+        text-decoration: none;
+    }
+
+    .wishlist-card-title a:hover {
+        color: #D9541E;
+    }
+
+    .wishlist-property-type {
+        display: inline-block;
+        color: #77736D;
+        background: #F3EEE3;
+        border-radius: 50px;
+        padding: 6px 11px;
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 16px;
+    }
+
+    .wishlist-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 14px;
+        border-top: 1px solid #EEEAE3;
+    }
+
+    .wishlist-price {
+        font-size: 17px;
+        font-weight: 800;
+        color: #111111;
+    }
+
+    .wishlist-price small {
+        color: #858079;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .wishlist-explore {
+        color: #D9541E;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .wishlist-explore:hover {
+        color: #111111;
+    }
+
+    /* EMPTY STATE */
+
+    .wishlist-empty {
+        text-align: center;
+        background: #FFFFFF;
+        border: 1px solid rgba(17, 17, 17, 0.07);
+        border-radius: 22px;
+        padding: 75px 20px;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .wishlist-empty-icon {
+        width: 85px;
+        height: 85px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        background: #F3EEE3;
+        color: #D9541E;
+        border-radius: 50%;
+        font-size: 32px;
+    }
+
+    .wishlist-empty h2 {
+        font-family: "Manrope", sans-serif;
+        font-size: 25px;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .wishlist-empty p {
+        color: #77736D;
+        font-size: 14px;
+        max-width: 400px;
+        margin: 0 auto 25px;
+        line-height: 1.7;
+    }
+
+    .wishlist-browse-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #D9541E;
+        color: #FFFFFF;
+        text-decoration: none;
+        padding: 13px 23px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 800;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .wishlist-browse-btn:hover {
+        background: #111111;
+        color: #FFFFFF;
+        transform: translateY(-2px);
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+        .wishlist-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 580px) {
+        .wishlist-page {
+            padding: 25px 15px 55px;
+        }
+
+        .wishlist-grid {
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
+
+        .wishlist-image-wrapper {
+            height: 235px;
+        }
+
+        .wishlist-title {
+            letter-spacing: -1px;
+        }
+
+        .wishlist-empty {
+            padding: 55px 18px;
+        }
+    }
+</style>
+
+<div class="wishlist-page">
+
+    <!-- PAGE HEADER -->
+
+    <div class="wishlist-header">
+
+        <div class="wishlist-eyebrow">
+            Your Personal Collection
+        </div>
+
+        <h1 class="wishlist-title">
+            My Wishlist
+
+            <span class="wishlist-count">
+                <%= wishlist.length %>
+            </span>
+        </h1>
+
+        <p class="wishlist-subtitle">
+            All the stays you love, saved in one place.
+        </p>
+
+    </div>
+
+
+    <!-- SAVED LISTINGS -->
+
+    <% if (wishlist && wishlist.length > 0) { %>
+
+        <div class="wishlist-grid">
+
+            <% wishlist.forEach((listing) => { %>
+
+                <article class="wishlist-card">
+
+                    <!-- PROPERTY IMAGE -->
+
+                    <div class="wishlist-image-wrapper">
+
+                        <a
+                            href="/listings/<%= listing._id %>"
+                            class="wishlist-image-link"
+                        >
+
+                            <img
+                                src="<%= (listing.images && listing.images.length > 0 && listing.images[0].url) || (listing.image && listing.image.url) || 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6' %>"
+                                alt="<%= listing.title %>"
+                                class="wishlist-image"
+                                loading="lazy"
+                            >
+
+                        </a>
+
+                        <!-- REMOVE FROM WISHLIST -->
+
+                        <form
+                            action="/wishlist/<%= listing._id %>?_method=DELETE"
+                            method="POST"
+                        >
+
+                            <button
+                                type="submit"
+                                class="wishlist-heart"
+                                aria-label="Remove <%= listing.title %> from wishlist"
+                                title="Remove from wishlist"
+                            >
+                                <i class="fa-solid fa-heart"></i>
+                            </button>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- PROPERTY DETAILS -->
+
+                    <div class="wishlist-card-body">
+
+                        <div class="wishlist-location">
+
+                            <i class="fa-solid fa-location-dot me-1"></i>
+
+                            <%= listing.location %>,
+                            <%= listing.country %>
+
+                        </div>
+
+                        <h3 class="wishlist-card-title">
+
+                            <a href="/listings/<%= listing._id %>">
+                                <%= listing.title %>
+                            </a>
+
+                        </h3>
+
+                        <% if (listing.propertyType) { %>
+
+                            <span class="wishlist-property-type">
+                                <%= listing.propertyType %>
+                            </span>
+
+                        <% } %>
+
+
+                        <div class="wishlist-card-footer">
+
+                            <div class="wishlist-price">
+
+                                ₹<%= Number(listing.price || 0).toLocaleString("en-IN") %>
+
+                                <small>/ night</small>
+
+                            </div>
+
+                            <a
+                                href="/listings/<%= listing._id %>"
+                                class="wishlist-explore"
+                            >
+                                View Stay
+                                <i class="fa-solid fa-arrow-right ms-1"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            <% }); %>
+
+        </div>
+
+
+    <% } else { %>
+
+        <!-- EMPTY WISHLIST -->
+
+        <div class="wishlist-empty">
+
+            <div class="wishlist-empty-icon">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+
+            <h2>Your wishlist is waiting</h2>
+
+            <p>
+                You haven't saved any stays yet.
+                Explore our collection and tap the heart
+                on the places you would love to visit.
+            </p>
+
+            <a href="/listings" class="wishlist-browse-btn">
+                Explore Stays
+                <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+
+        </div>
+
+    <% } %>
+
+</div>

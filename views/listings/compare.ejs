@@ -1,0 +1,1126 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+    :root {
+        --stay-cream: #F3EEE3;
+        --stay-ink: #111111;
+        --stay-orange: #D9541E;
+        --stay-muted: #81786C;
+        --stay-border: #E3D9CA;
+        --stay-white: #FAF8F3;
+    }
+
+    .compare-page {
+        max-width: 1380px;
+        margin: 30px auto 85px;
+        padding: 0 22px;
+        color: var(--stay-ink);
+    }
+
+    .compare-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 52px 48px;
+        margin-bottom: 35px;
+        background: var(--stay-ink);
+        border-radius: 22px;
+        color: white;
+    }
+
+    .compare-hero::before {
+        content: "";
+        position: absolute;
+        width: 350px;
+        height: 350px;
+        right: -80px;
+        top: -180px;
+        border: 1px solid rgba(217,84,30,.45);
+        border-radius: 50%;
+        box-shadow: 0 0 0 35px rgba(217,84,30,.05),
+                    0 0 0 75px rgba(217,84,30,.04);
+    }
+
+    .compare-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #F28A5D;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .compare-hero h1 {
+        position: relative;
+        z-index: 1;
+        margin: 17px 0 12px;
+        color: white;
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(32px, 5vw, 53px);
+        font-weight: 900;
+        letter-spacing: -2px;
+        line-height: 1.1;
+    }
+
+    .compare-hero h1 span {
+        color: var(--stay-orange);
+    }
+
+    .compare-hero p {
+        position: relative;
+        z-index: 1;
+        max-width: 570px;
+        margin: 0;
+        color: #C7BFB3;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .compare-hero-bottom {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 28px;
+        flex-wrap: wrap;
+    }
+
+    .compare-hero-stat {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 15px;
+        background: rgba(255,255,255,.08);
+        border: 1px solid rgba(255,255,255,.13);
+        border-radius: 30px;
+        color: var(--stay-cream);
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .compare-hero-stat i {
+        color: #F28A5D;
+    }
+
+    .compare-section {
+        margin-bottom: 32px;
+    }
+
+    .compare-section-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 17px;
+        flex-wrap: wrap;
+    }
+
+    .compare-section-heading h2 {
+        margin: 0;
+        font-family: 'Manrope', sans-serif;
+        font-size: 21px;
+        font-weight: 900;
+        letter-spacing: -.6px;
+    }
+
+    .compare-section-heading p {
+        margin: 5px 0 0;
+        color: var(--stay-muted);
+        font-size: 12px;
+    }
+
+    .compare-count {
+        padding: 8px 13px;
+        background: #F8E4D9;
+        border-radius: 30px;
+        color: #A83D17;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .compare-selector-card {
+        padding: 25px;
+        background: var(--stay-white);
+        border: 1px solid var(--stay-border);
+        border-radius: 17px;
+        box-shadow: 0 7px 25px rgba(17,17,17,.035);
+    }
+
+    .compare-selector-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 17px;
+    }
+
+    .compare-selector-icon {
+        width: 43px;
+        height: 43px;
+        display: grid;
+        place-items: center;
+        background: #F8E4D9;
+        border-radius: 12px;
+        color: var(--stay-orange);
+        font-size: 17px;
+    }
+
+    .compare-selector-top h3 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 900;
+    }
+
+    .compare-selector-top p {
+        margin: 4px 0 0;
+        color: var(--stay-muted);
+        font-size: 11px;
+    }
+
+    .compare-select {
+        width: 100%;
+        min-height: 145px;
+        padding: 12px;
+        background: white;
+        border: 1px solid var(--stay-border);
+        border-radius: 11px;
+        color: var(--stay-ink);
+        font-size: 13px;
+        outline: none;
+    }
+
+    .compare-select:focus {
+        border-color: var(--stay-orange);
+        box-shadow: 0 0 0 3px rgba(217,84,30,.10);
+    }
+
+    .compare-select option {
+        padding: 9px;
+    }
+
+    .compare-selector-help {
+        margin-top: 9px;
+        color: var(--stay-muted);
+        font-size: 11px;
+    }
+
+    .compare-selector-help i {
+        color: var(--stay-orange);
+        margin-right: 5px;
+    }
+
+    .compare-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+    }
+
+    .compare-primary-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 22px;
+        background: var(--stay-orange);
+        border: 1px solid var(--stay-orange);
+        border-radius: 9px;
+        color: white;
+        font-size: 12px;
+        font-weight: 800;
+        transition: .2s ease;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .compare-primary-btn:hover {
+        background: var(--stay-ink);
+        border-color: var(--stay-ink);
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .compare-secondary-btn {
+        padding: 12px 17px;
+        background: transparent;
+        border: 1px solid var(--stay-border);
+        border-radius: 9px;
+        color: var(--stay-ink);
+        font-size: 12px;
+        font-weight: 800;
+        transition: .2s ease;
+        cursor: pointer;
+    }
+
+    .compare-secondary-btn:hover {
+        border-color: var(--stay-orange);
+        color: var(--stay-orange);
+    }
+
+    .compare-property-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .compare-property-card {
+        overflow: hidden;
+        background: var(--stay-white);
+        border: 1px solid var(--stay-border);
+        border-radius: 17px;
+        transition: .25s ease;
+    }
+
+    .compare-property-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 35px rgba(17,17,17,.09);
+    }
+
+    .compare-property-image {
+        position: relative;
+        height: 210px;
+        overflow: hidden;
+        background: #E9E1D5;
+    }
+
+    .compare-property-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .45s ease;
+    }
+
+    .compare-property-card:hover .compare-property-image img {
+        transform: scale(1.05);
+    }
+
+    .compare-image-placeholder {
+        height: 100%;
+        display: grid;
+        place-items: center;
+        color: #A69A88;
+        font-size: 35px;
+    }
+
+    .compare-property-number {
+        position: absolute;
+        top: 13px;
+        left: 13px;
+        width: 31px;
+        height: 31px;
+        display: grid;
+        place-items: center;
+        background: var(--stay-ink);
+        border-radius: 50%;
+        color: white;
+        font-size: 12px;
+        font-weight: 900;
+    }
+
+    .compare-featured-badge {
+        position: absolute;
+        top: 14px;
+        right: 13px;
+        padding: 6px 10px;
+        background: var(--stay-orange);
+        border-radius: 20px;
+        color: white;
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: .5px;
+        text-transform: uppercase;
+    }
+
+    .compare-property-content {
+        padding: 19px;
+    }
+
+    .compare-property-content h3 {
+        min-height: 45px;
+        margin: 0 0 8px;
+        font-family: 'Manrope', sans-serif;
+        font-size: 16px;
+        font-weight: 900;
+        line-height: 1.4;
+    }
+
+    .compare-property-location {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--stay-muted);
+        font-size: 11px;
+    }
+
+    .compare-property-location i {
+        color: var(--stay-orange);
+    }
+
+    .compare-property-price {
+        margin-top: 17px;
+        padding-top: 15px;
+        border-top: 1px solid var(--stay-border);
+        font-size: 21px;
+        font-weight: 900;
+    }
+
+    .compare-property-price small {
+        color: var(--stay-muted);
+        font-size: 10px;
+        font-weight: 500;
+    }
+
+    .compare-remove-btn {
+        width: 100%;
+        margin-top: 15px;
+        padding: 10px;
+        background: transparent;
+        border: 1px solid #E7D6CC;
+        border-radius: 8px;
+        color: #B44C2A;
+        font-size: 11px;
+        font-weight: 800;
+        transition: .2s ease;
+        cursor: pointer;
+    }
+
+    .compare-remove-btn:hover {
+        background: #F8E4D9;
+        border-color: #F8E4D9;
+    }
+
+    .compare-empty-slot {
+        min-height: 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 25px;
+        background: rgba(255,255,255,.35);
+        border: 1px dashed #CFC2B0;
+        border-radius: 17px;
+        text-align: center;
+    }
+
+    .compare-empty-slot i {
+        margin-bottom: 14px;
+        color: #C7B8A4;
+        font-size: 30px;
+    }
+
+    .compare-empty-slot h4 {
+        margin: 0 0 7px;
+        font-size: 14px;
+        font-weight: 900;
+    }
+
+    .compare-empty-slot p {
+        max-width: 190px;
+        margin: 0;
+        color: var(--stay-muted);
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .comparison-table-wrapper {
+        overflow-x: auto;
+        background: var(--stay-white);
+        border: 1px solid var(--stay-border);
+        border-radius: 17px;
+        box-shadow: 0 7px 25px rgba(17,17,17,.035);
+    }
+
+    .comparison-table {
+        width: 100%;
+        min-width: 650px;
+        margin: 0;
+        border-collapse: collapse;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+        padding: 19px 21px;
+        border-bottom: 1px solid var(--stay-border);
+        text-align: center;
+        vertical-align: middle;
+        font-size: 12px;
+    }
+
+    .comparison-table thead th {
+        background: var(--stay-ink);
+        color: white;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .comparison-table thead th:first-child {
+        width: 190px;
+        color: #F28A5D;
+        text-align: left;
+    }
+
+    .comparison-table tbody th {
+        background: #F6F1E8;
+        color: #514A40;
+        font-weight: 800;
+        text-align: left;
+    }
+
+    .comparison-table tbody td {
+        color: var(--stay-ink);
+        font-weight: 600;
+    }
+
+    .comparison-table tbody tr:last-child th,
+    .comparison-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .comparison-table tbody tr:hover td {
+        background: #FFF9F1;
+    }
+
+    .table-price {
+        color: var(--stay-orange) !important;
+        font-size: 16px !important;
+        font-weight: 900 !important;
+    }
+
+    .table-check {
+        color: #2D8755;
+        font-size: 16px;
+    }
+
+    .table-cross {
+        color: #B6A99A;
+        font-size: 16px;
+    }
+
+    .compare-empty-state {
+        padding: 65px 25px;
+        background: var(--stay-white);
+        border: 1px solid var(--stay-border);
+        border-radius: 18px;
+        text-align: center;
+    }
+
+    .compare-empty-icon {
+        width: 75px;
+        height: 75px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 20px;
+        background: #F8E4D9;
+        border-radius: 22px;
+        color: var(--stay-orange);
+        font-size: 27px;
+    }
+
+    .compare-empty-state h2 {
+        margin-bottom: 9px;
+        font-family: 'Manrope', sans-serif;
+        font-size: 23px;
+        font-weight: 900;
+    }
+
+    .compare-empty-state p {
+        max-width: 440px;
+        margin: 0 auto 23px;
+        color: var(--stay-muted);
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .compare-bottom-note {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 25px;
+        padding: 17px 20px;
+        background: #EAE2D5;
+        border-radius: 12px;
+        color: #665B4D;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .compare-bottom-note i {
+        color: var(--stay-orange);
+        font-size: 18px;
+    }
+
+    @media(max-width: 850px) {
+        .compare-property-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media(max-width: 600px) {
+        .compare-page {
+            margin-top: 18px;
+            padding: 0 13px;
+        }
+
+        .compare-hero {
+            padding: 35px 24px;
+            border-radius: 16px;
+        }
+
+        .compare-selector-card {
+            padding: 18px;
+        }
+
+        .compare-property-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .compare-property-image {
+            height: 220px;
+        }
+
+        .compare-empty-slot {
+            min-height: 180px;
+        }
+
+        .compare-actions button {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<div class="compare-page">
+
+    <section class="compare-hero">
+        <div class="compare-eyebrow">
+            <i class="fa-solid fa-scale-balanced"></i>
+            THE STAYIO DECISION STUDIO
+        </div>
+
+        <h1>
+            Compare stays.<br>
+            <span>Choose better.</span>
+        </h1>
+
+        <p>
+            Great stays deserve a closer look. Put your favourite properties
+            side by side and find the one that feels right for your next trip.
+        </p>
+
+        <div class="compare-hero-bottom">
+            <span class="compare-hero-stat">
+                <i class="fa-solid fa-house"></i>
+                Compare up to 3 stays
+            </span>
+
+            <span class="compare-hero-stat">
+                <i class="fa-solid fa-list-check"></i>
+                Side-by-side details
+            </span>
+        </div>
+    </section>
+
+
+    <section class="compare-section">
+
+        <div class="compare-section-heading">
+            <div>
+                <h2>Build your comparison</h2>
+                <p>Select the properties you want to compare.</p>
+            </div>
+
+            <span class="compare-count" id="selectedCount">
+                <%= selectedListings.length %> / 3 SELECTED
+            </span>
+        </div>
+
+        <div class="compare-selector-card">
+
+            <div class="compare-selector-top">
+                <div class="compare-selector-icon">
+                    <i class="fa-solid fa-sliders"></i>
+                </div>
+
+                <div>
+                    <h3>Choose your stays</h3>
+                    <p>You can compare a maximum of three properties.</p>
+                </div>
+            </div>
+
+            <form id="compareForm" action="/compare" method="GET">
+
+                <select
+                    class="compare-select"
+                    id="listingSelect"
+                    name="ids"
+                    multiple
+                >
+                    <% allListings.forEach(listing => { %>
+                        <option
+                            value="<%= listing._id %>"
+                            <%= selectedIds.some(id => String(id) === String(listing._id)) ? "selected" : "" %>
+                        >
+                            <%= listing.title %> — <%= listing.location %>, <%= listing.country %>
+                        </option>
+                    <% }) %>
+                </select>
+
+                <div class="compare-selector-help">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Hold Ctrl (Windows) or Command (Mac) to select multiple properties.
+                </div>
+
+                <div class="compare-actions">
+                    <button type="submit" class="compare-primary-btn">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        Compare Selected Stays
+                    </button>
+
+                    <button
+                        type="button"
+                        class="compare-secondary-btn"
+                        id="clearCompareBtn"
+                    >
+                        <i class="fa-solid fa-rotate-left me-1"></i>
+                        Clear Selection
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </section>
+
+
+    <% if (selectedListings.length > 0) { %>
+
+        <section class="compare-section">
+
+            <div class="compare-section-heading">
+                <div>
+                    <h2>Your shortlisted stays</h2>
+                    <p>Review your selected properties before making a decision.</p>
+                </div>
+
+                <span class="compare-count">
+                    <%= selectedListings.length %> PROPERTY(IES)
+                </span>
+            </div>
+
+            <div class="compare-property-grid">
+
+                <% selectedListings.forEach((listing, index) => {
+                    const imageUrl =
+                        listing.images && listing.images.length > 0
+                            ? listing.images[0].url
+                            : listing.image && listing.image.url
+                                ? listing.image.url
+                                : null;
+                %>
+
+                    <article class="compare-property-card">
+
+                        <div class="compare-property-image">
+
+                            <% if (imageUrl) { %>
+                                <img src="<%= imageUrl %>" alt="<%= listing.title %>">
+                            <% } else { %>
+                                <div class="compare-image-placeholder">
+                                    <i class="fa-solid fa-house"></i>
+                                </div>
+                            <% } %>
+
+                            <span class="compare-property-number">
+                                <%= index + 1 %>
+                            </span>
+
+                            <% if (listing.featured) { %>
+                                <span class="compare-featured-badge">Featured</span>
+                            <% } %>
+
+                        </div>
+
+                        <div class="compare-property-content">
+
+                            <h3><%= listing.title %></h3>
+
+                            <div class="compare-property-location">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <%= listing.location %>, <%= listing.country %>
+                            </div>
+
+                            <div class="compare-property-price">
+                                ₹<%= Number(listing.price || 0).toLocaleString("en-IN") %>
+                                <small>/ night</small>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="compare-remove-btn"
+                                data-remove-id="<%= listing._id %>"
+                            >
+                                <i class="fa-solid fa-xmark me-1"></i>
+                                Remove from comparison
+                            </button>
+
+                        </div>
+                    </article>
+
+                <% }) %>
+
+
+                <% for (let i = selectedListings.length; i < 3; i++) { %>
+                    <div class="compare-empty-slot">
+                        <i class="fa-solid fa-plus"></i>
+                        <h4>Room for one more</h4>
+                        <p>Add another stay to make your comparison more useful.</p>
+                    </div>
+                <% } %>
+
+            </div>
+        </section>
+
+
+        <section class="compare-section">
+
+            <div class="compare-section-heading">
+                <div>
+                    <h2>The side-by-side breakdown</h2>
+                    <p>Compare the important details of each selected stay.</p>
+                </div>
+            </div>
+
+            <div class="comparison-table-wrapper">
+
+                <table class="comparison-table">
+
+                    <thead>
+                        <tr>
+                            <th>PROPERTY DETAILS</th>
+
+                            <% selectedListings.forEach(listing => { %>
+                                <th><%= listing.title %></th>
+                            <% }) %>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <th>Price per night</th>
+                            <% selectedListings.forEach(listing => { %>
+                                <td class="table-price">
+                                    ₹<%= Number(listing.price || 0).toLocaleString("en-IN") %>
+                                </td>
+                            <% }) %>
+                        </tr>
+
+                        <tr>
+                            <th>Location</th>
+                            <% selectedListings.forEach(listing => { %>
+                                <td><%= listing.location || "Not specified" %></td>
+                            <% }) %>
+                        </tr>
+
+                        <tr>
+                            <th>Country</th>
+                            <% selectedListings.forEach(listing => { %>
+                                <td><%= listing.country || "Not specified" %></td>
+                            <% }) %>
+                        </tr>
+
+                        <tr>
+                            <th>Stay category</th>
+                            <% selectedListings.forEach(listing => { %>
+                                <td><%= listing.category || "Not specified" %></td>
+                            <% }) %>
+                        </tr>
+
+                        <tr>
+                            <th>Property type</th>
+                            <% selectedListings.forEach(listing => { %>
+                                <td><%= listing.propertyType || "Not specified" %></td>
+                            <% }) %>
+                        </tr>
+
+                        <tr>
+                            <th>Featured property</th>
+                            <% selectedListings.forEach(listing => { %>
+                                <td>
+                                    <% if (listing.featured) { %>
+                                        <i class="fa-solid fa-circle-check table-check"></i>
+                                        Yes
+                                    <% } else { %>
+                                        <i class="fa-solid fa-minus table-cross"></i>
+                                        No
+                                    <% } %>
+                                </td>
+                            <% }) %>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    <% } else { %>
+
+        <section class="compare-empty-state">
+
+            <div class="compare-empty-icon">
+                <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+
+            <h2>Your comparison starts here.</h2>
+
+            <p>
+                You haven't selected any stays yet. Head to Explore Stays,
+                add up to three properties to your comparison, and they'll
+                appear here side by side.
+            </p>
+
+            <a href="/listings" class="compare-primary-btn">
+                <i class="fa-solid fa-compass"></i>
+                Explore Stays
+            </a>
+
+        </section>
+
+    <% } %>
+
+
+    <div class="compare-bottom-note">
+        <i class="fa-solid fa-lightbulb"></i>
+        <div>
+            <strong>A little STAYIO tip:</strong>
+            Compare the price, location and property type together.
+            The best stay is the one that fits your trip, not just your budget.
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const STORAGE_KEY = "stayioCompareIds";
+
+    const select = document.getElementById("listingSelect");
+    const form = document.getElementById("compareForm");
+    const clearButton = document.getElementById("clearCompareBtn");
+    const selectedCount = document.getElementById("selectedCount");
+
+    function getStoredIds() {
+        try {
+            const ids = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "[]");
+
+            if (!Array.isArray(ids)) return [];
+
+            return [...new Set(ids.map(String))].slice(0, 3);
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function saveIds(ids) {
+        const cleanIds = [...new Set(ids.map(String))].slice(0, 3);
+
+        try {
+            sessionStorage.setItem(STORAGE_KEY, JSON.stringify(cleanIds));
+        } catch (error) {
+            console.warn("Could not save comparison selection:", error);
+        }
+
+        return cleanIds;
+    }
+
+    function getSelectedIds() {
+        if (!select) return [];
+
+        return Array.from(select.selectedOptions)
+            .map(option => option.value);
+    }
+
+    function updateCount(count) {
+        if (selectedCount) {
+            selectedCount.textContent = count + " / 3 SELECTED";
+        }
+
+        const navbarCounter = document.getElementById("navbarCompareCount");
+
+        if (navbarCounter) {
+            navbarCounter.textContent = count;
+            navbarCounter.style.display = count > 0 ? "inline-flex" : "none";
+        }
+    }
+
+    function syncSelect(ids) {
+        if (!select) return;
+
+        const validIds = ids.filter(id =>
+            Array.from(select.options).some(option => option.value === id)
+        );
+
+        Array.from(select.options).forEach(option => {
+            option.selected = validIds.includes(option.value);
+        });
+
+        updateCount(validIds.length);
+        return validIds;
+    }
+
+    /*
+     * IMPORTANT:
+     * The URL is the source of truth when it contains IDs.
+     * This prevents stale sessionStorage data from replacing
+     * the properties selected from the Explore page.
+     */
+    const currentUrl = new URL(window.location.href);
+    const urlHasIds = currentUrl.searchParams.has("ids");
+
+    if (select && urlHasIds) {
+
+        const urlIds = currentUrl.searchParams
+            .getAll("ids")
+            .flatMap(value => value.split(","))
+            .map(id => id.trim())
+            .filter(Boolean);
+
+        const validUrlIds = syncSelect([...new Set(urlIds)].slice(0, 3));
+
+        saveIds(validUrlIds);
+
+    } else if (select) {
+
+        const storedIds = getStoredIds();
+
+        if (storedIds.length > 0) {
+            const validStoredIds = syncSelect(storedIds);
+
+            if (validStoredIds.length > 0) {
+                const redirectUrl = new URL("/compare", window.location.origin);
+                redirectUrl.searchParams.set("ids", validStoredIds.join(","));
+                window.location.replace(redirectUrl.toString());
+                return;
+            }
+        }
+
+        updateCount(0);
+
+    } else {
+
+        updateCount(getStoredIds().length);
+
+    }
+
+
+    // Limit selections to three.
+    if (select) {
+        select.addEventListener("change", function () {
+
+            let selected = getSelectedIds();
+
+            if (selected.length > 3) {
+
+                const selectedOptions = Array.from(select.selectedOptions);
+                const lastSelected = selectedOptions[selectedOptions.length - 1];
+
+                if (lastSelected) {
+                    lastSelected.selected = false;
+                }
+
+                selected = getSelectedIds();
+
+                alert("You can compare a maximum of 3 stays.");
+            }
+
+            saveIds(selected);
+            updateCount(selected.length);
+
+        });
+    }
+
+
+    // Submit selected properties.
+    if (form) {
+        form.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const ids = getSelectedIds();
+
+            if (ids.length < 2) {
+                alert("Please select at least 2 properties to compare.");
+                return;
+            }
+
+            if (ids.length > 3) {
+                alert("You can compare a maximum of 3 properties.");
+                return;
+            }
+
+            saveIds(ids);
+
+            const targetUrl = new URL("/compare", window.location.origin);
+            targetUrl.searchParams.set("ids", ids.join(","));
+
+            window.location.href = targetUrl.toString();
+
+        });
+    }
+
+
+    // Clear all comparison selections.
+    if (clearButton) {
+        clearButton.addEventListener("click", function () {
+
+            try {
+                sessionStorage.removeItem(STORAGE_KEY);
+            } catch (error) {
+                console.warn("Could not clear comparison storage:", error);
+            }
+
+            window.location.href = "/compare";
+
+        });
+    }
+
+
+    // Remove one property and keep the remaining properties.
+    document.querySelectorAll("[data-remove-id]").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const removeId = String(this.dataset.removeId);
+
+            let ids = getSelectedIds();
+
+            if (ids.length === 0) {
+                ids = getStoredIds();
+            }
+
+            ids = ids.filter(id => id !== removeId);
+
+            saveIds(ids);
+
+            if (ids.length > 0) {
+
+                const targetUrl = new URL("/compare", window.location.origin);
+                targetUrl.searchParams.set("ids", ids.join(","));
+
+                window.location.href = targetUrl.toString();
+
+            } else {
+
+                window.location.href = "/compare";
+
+            }
+
+        });
+
+    });
+
+});
+</script>

@@ -1,0 +1,568 @@
+/* ========================================
+   STAYIO — PREMIUM BRAND SYSTEM
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --cream: #F3EEE3;
+    --ink: #111111;
+    --burnt-orange: #D9541E;
+
+    --surface: #FAF7F0;
+    --surface-white: #FFFFFF;
+    --border: #E5DDCF;
+    --muted: #77736D;
+
+    --shadow-soft: 0 5px 20px rgba(17, 17, 17, 0.06);
+    --shadow-hover: 0 14px 35px rgba(17, 17, 17, 0.12);
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+
+    --transition: all 0.25s ease;
+}
+
+/* ========================================
+   GLOBAL STYLES
+======================================== */
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+
+    background-color: var(--cream);
+    color: var(--ink);
+
+    -webkit-font-smoothing: antialiased;
+}
+
+.page-shell {
+    flex: 1;
+    width: 90%;
+    max-width: 1440px;
+    margin: 32px auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+}
+
+h1 {
+    letter-spacing: -1.5px;
+}
+
+h2 {
+    letter-spacing: -1px;
+}
+
+p {
+    line-height: 1.7;
+}
+
+a {
+    color: var(--ink);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--burnt-orange);
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ========================================
+   STAYIO LOGO
+======================================== */
+
+.footer-logo,
+.stayio-logo,
+.stayio-header-logo {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 9px;
+
+    font-family: 'Manrope', sans-serif !important;
+    font-size: 27px !important;
+    font-weight: 800 !important;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+
+    color: var(--ink) !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+
+    transition: var(--transition);
+}
+
+.footer-logo {
+    margin-bottom: 12px;
+}
+
+.footer-logo:hover,
+.stayio-logo:hover,
+.stayio-header-logo:hover {
+    color: var(--burnt-orange) !important;
+    transform: translateY(-1px);
+}
+
+.stayio-header-logo i,
+.stayio-logo i,
+.stayio-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    font-size: 25px;
+    line-height: 1;
+    color: var(--burnt-orange);
+}
+
+/* ========================================
+   NAVBAR
+======================================== */
+
+.navbar {
+    min-height: 76px;
+    padding: 12px 4% !important;
+
+    background-color: var(--cream) !important;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.08) !important;
+
+    box-shadow: 0 2px 12px rgba(17, 17, 17, 0.025);
+}
+
+.navbar .container-fluid {
+    gap: 20px;
+}
+
+.navbar-nav {
+    align-items: center;
+    gap: 8px;
+}
+
+.navbar .nav-link {
+    position: relative;
+    padding: 9px 15px !important;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    color: var(--ink) !important;
+    border-radius: 30px;
+
+    transition: var(--transition);
+}
+
+.navbar .nav-link:hover {
+    color: var(--burnt-orange) !important;
+    background-color: rgba(217, 84, 30, 0.07);
+}
+
+.navbar .navbar-toggler {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 10px;
+    box-shadow: none !important;
+}
+
+.navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(217, 84, 30, 0.12) !important;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.btn {
+    padding: 10px 19px;
+    border-radius: 9px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--burnt-orange);
+    border-color: var(--burnt-orange);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(17, 17, 17, 0.15);
+}
+
+.btn-dark {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--cream);
+}
+
+.btn-dark:hover {
+    background-color: var(--burnt-orange);
+    border-color: var(--burnt-orange);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.btn-outline-dark {
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.btn-outline-dark:hover {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: #FFFFFF;
+}
+
+.btn-outline-primary {
+    border-color: var(--burnt-orange);
+    color: var(--burnt-orange);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--burnt-orange);
+    border-color: var(--burnt-orange);
+    color: #FFFFFF;
+}
+
+.btn:focus {
+    box-shadow: 0 0 0 3px rgba(217, 84, 30, 0.15);
+}
+
+/* ========================================
+   FORMS
+======================================== */
+
+.form-label {
+    margin-bottom: 7px;
+
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.form-control,
+.form-select {
+    min-height: 45px;
+    padding: 11px 14px;
+
+    background-color: var(--surface);
+    color: var(--ink);
+
+    border: 1px solid #D8CEBE;
+    border-radius: 9px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+
+    transition: var(--transition);
+}
+
+textarea.form-control {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-control::placeholder {
+    color: #A19A8F;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #FFFFFF;
+    color: var(--ink);
+
+    border-color: var(--burnt-orange);
+    box-shadow: 0 0 0 3px rgba(217, 84, 30, 0.12);
+}
+
+/* ========================================
+   CARDS
+======================================== */
+
+.card {
+    background-color: var(--surface);
+    color: var(--ink);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    overflow: hidden;
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-title {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 750;
+    color: var(--ink);
+}
+
+.card-text {
+    color: var(--ink);
+}
+
+.card-img-top {
+    width: 100%;
+    object-fit: cover;
+}
+
+/* Listing card hover — avoid fading the entire card */
+.listing-card:hover,
+.card.listing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* ========================================
+   LISTING IMAGES
+======================================== */
+
+.listing-card img,
+.listing-img {
+    transition: transform 0.45s ease;
+}
+
+.listing-card:hover img {
+    transform: scale(1.035);
+}
+
+/* ========================================
+   BADGES
+======================================== */
+
+.badge {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+/* ========================================
+   ALERTS
+======================================== */
+
+.alert {
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    box-shadow: var(--shadow-soft);
+}
+
+/* ========================================
+   DIVIDERS
+======================================== */
+
+hr {
+    border-color: var(--border);
+    opacity: 1;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.stayio-footer {
+    width: 100%;
+    box-sizing: border-box;
+
+    margin-top: auto;
+    padding: 42px 7% 20px;
+
+    background-color: var(--ink);
+    border-top: 3px solid var(--burnt-orange);
+
+    color: var(--cream);
+}
+
+.footer-main {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-about p {
+    max-width: 350px;
+
+    color: var(--cream);
+    opacity: 0.75;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-logo {
+    color: var(--cream) !important;
+}
+
+.footer-logo i {
+    color: var(--burnt-orange);
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.footer-links h4 {
+    margin: 0 0 7px;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    color: var(--cream);
+}
+
+.footer-links a,
+.footer-bottom a {
+    color: var(--cream);
+    opacity: 0.75;
+
+    font-size: 14px;
+    text-decoration: none;
+
+    transition: var(--transition);
+}
+
+.footer-links a:hover,
+.footer-bottom a:hover {
+    color: var(--burnt-orange);
+    opacity: 1;
+}
+
+.footer-socials {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 35px auto 0;
+    padding-top: 20px;
+
+    border-top: 1px solid #383838;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.footer-bottom p {
+    margin: 0;
+
+    color: var(--cream);
+    opacity: 0.65;
+
+    font-size: 13px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 991px) {
+    .navbar-nav {
+        align-items: stretch;
+        gap: 3px;
+        padding-top: 12px;
+    }
+
+    .navbar .nav-link {
+        padding: 10px 13px !important;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px 25px;
+    }
+
+    .footer-about {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-shell {
+        width: 92%;
+        margin: 22px auto;
+    }
+
+    .navbar {
+        padding: 11px 4% !important;
+    }
+
+    .stayio-header-logo {
+        font-size: 24px !important;
+    }
+
+    .footer-main {
+        gap: 28px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+
+    .page-shell {
+        width: 94%;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px 15px;
+    }
+
+    .stayio-footer {
+        padding: 32px 5% 18px;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .btn {
+        padding: 9px 15px;
+    }
+}

@@ -1,0 +1,605 @@
+<% layout("layouts/boilerplate") %>
+
+<%
+    const notificationItems = Array.isArray(notifications) ? notifications : [];
+    const safeUnreadCount = Number(unreadCount) || 0;
+%>
+
+<div class="stayio-notifications">
+
+    <div class="notification-header">
+        <div>
+            <span class="eyebrow">STAYIO UPDATES</span>
+            <h1>Notifications</h1>
+            <p>Stay updated on your bookings and property activity.</p>
+        </div>
+
+        <div class="header-actions">
+            <% if (safeUnreadCount > 0) { %>
+                <form action="/notifications/read-all?_method=PATCH" method="POST">
+                    <button class="notification-btn notification-btn-outline" type="submit">
+                        <i class="fa-solid fa-check-double"></i>
+                        Mark all as read
+                    </button>
+                </form>
+            <% } %>
+
+            <% if (notificationItems.length > 0) { %>
+                <form action="/notifications/clear-all?_method=DELETE"
+                      method="POST"
+                      onsubmit="return confirm('Delete all your notifications?')">
+                    <button class="notification-btn notification-btn-primary" type="submit">
+                        <i class="fa-regular fa-trash-can"></i>
+                        Clear all
+                    </button>
+                </form>
+            <% } %>
+        </div>
+    </div>
+
+    <div class="notification-stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-regular fa-bell"></i>
+            </div>
+            <div>
+                <span>Total notifications</span>
+                <h2><%= notificationItems.length %></h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon unread-stat-icon">
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div>
+                <span>Unread notifications</span>
+                <h2 class="orange-text"><%= safeUnreadCount %></h2>
+            </div>
+        </div>
+
+    </div>
+
+    <% if (notificationItems.length === 0) { %>
+
+        <div class="empty-notifications">
+            <div class="empty-icon">
+                <i class="fa-regular fa-bell-slash"></i>
+            </div>
+
+            <span class="empty-label">ALL CAUGHT UP</span>
+
+            <h2>You're all caught up!</h2>
+
+            <p>
+                You don't have any notifications yet.
+                When something happens with your bookings or properties,
+                you'll see it here.
+            </p>
+
+            <a href="/listings" class="notification-btn notification-btn-primary">
+                Explore stays
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    <% } else { %>
+
+        <div class="notification-list">
+
+            <% notificationItems.forEach(notification => { %>
+
+                <article class="notification-card <%= notification.isRead ? 'is-read' : 'is-unread' %>">
+
+                    <div class="notification-icon">
+                        <% if (notification.type === "booking_request") { %>
+                            <i class="fa-solid fa-calendar-plus"></i>
+                        <% } else if (notification.type === "booking_confirmed") { %>
+                            <i class="fa-solid fa-circle-check"></i>
+                        <% } else if (notification.type === "booking_rejected") { %>
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        <% } else if (notification.type === "booking_cancelled") { %>
+                            <i class="fa-solid fa-calendar-xmark"></i>
+                        <% } else if (notification.type === "cancellation_requested") { %>
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        <% } else if (notification.type === "cancellation_approved") { %>
+                            <i class="fa-solid fa-check"></i>
+                        <% } else if (notification.type === "cancellation_denied") { %>
+                            <i class="fa-solid fa-ban"></i>
+                        <% } else if (notification.type === "booking_completed") { %>
+                            <i class="fa-solid fa-flag-checkered"></i>
+                        <% } else { %>
+                            <i class="fa-regular fa-bell"></i>
+                        <% } %>
+                    </div>
+
+                    <div class="notification-content">
+
+                        <div class="notification-top">
+                            <div>
+                                <h3>
+                                    <%= notification.title %>
+
+                                    <% if (!notification.isRead) { %>
+                                        <span class="unread-indicator"></span>
+                                    <% } %>
+                                </h3>
+
+                                <p class="notification-message">
+                                    <%= notification.message %>
+                                </p>
+                            </div>
+
+                            <time>
+                                <%= new Date(notification.createdAt).toLocaleString("en-IN", {
+                                    day: "numeric",
+                                    month: "short",
+                                    year: "numeric",
+                                    hour: "2-digit",
+                                    minute: "2-digit"
+                                }) %>
+                            </time>
+                        </div>
+
+                        <% if (notification.actor && notification.actor.username) { %>
+                            <div class="notification-actor">
+                                <i class="fa-regular fa-user"></i>
+                                <%= notification.actor.username %>
+                            </div>
+                        <% } %>
+
+                        <% if (notification.listing) { %>
+                            <a href="/listings/<%= notification.listing._id %>"
+                               class="notification-property">
+                                <i class="fa-solid fa-house"></i>
+                                <%= notification.listing.title %>
+                            </a>
+                        <% } %>
+
+                        <div class="notification-actions">
+
+                            <% if (!notification.isRead) { %>
+                                <form action="/notifications/<%= notification._id %>/read?_method=PATCH"
+                                      method="POST">
+                                    <button type="submit" class="notification-btn notification-btn-outline">
+                                        <i class="fa-solid fa-check"></i>
+                                        Mark as read
+                                    </button>
+                                </form>
+                            <% } %>
+
+                            <% if (notification.reservation) { %>
+                                <a href="/reservations"
+                                   class="notification-btn notification-btn-primary">
+                                    View reservations
+                                </a>
+                            <% } %>
+
+                            <form action="/notifications/<%= notification._id %>?_method=DELETE"
+                                  method="POST"
+                                  onsubmit="return confirm('Delete this notification?')">
+                                <button type="submit" class="notification-btn notification-btn-delete">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                    Delete
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+                </article>
+
+            <% }) %>
+
+        </div>
+
+    <% } %>
+
+</div>
+
+<style>
+    .stayio-notifications {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 55px 24px 80px;
+        color: #111111;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .stayio-notifications * {
+        box-sizing: border-box;
+    }
+
+    .notification-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 24px;
+        margin-bottom: 35px;
+    }
+
+    .eyebrow {
+        display: inline-block;
+        color: #D9541E;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        margin-bottom: 12px;
+    }
+
+    .notification-header h1 {
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(32px, 5vw, 43px);
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        margin: 0 0 9px;
+        color: #111111;
+    }
+
+    .notification-header p {
+        color: #77736C;
+        font-size: 15px;
+        margin: 0;
+    }
+
+    .header-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .header-actions form,
+    .notification-actions form {
+        margin: 0;
+    }
+
+    .notification-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 10px 17px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all .2s ease;
+        border: 1px solid transparent;
+        font-family: inherit;
+    }
+
+    .notification-btn-primary {
+        background: #D9541E;
+        color: #fff;
+        border-color: #D9541E;
+    }
+
+    .notification-btn-primary:hover {
+        background: #B94216;
+        border-color: #B94216;
+        color: #fff;
+        transform: translateY(-2px);
+    }
+
+    .notification-btn-outline {
+        background: transparent;
+        border-color: #D8D1C5;
+        color: #111;
+    }
+
+    .notification-btn-outline:hover {
+        background: #111;
+        color: white;
+        border-color: #111;
+    }
+
+    .notification-btn-delete {
+        background: transparent;
+        color: #B94216;
+        border-color: #E9C9BC;
+    }
+
+    .notification-btn-delete:hover {
+        background: #FFF0E9;
+        border-color: #D9541E;
+    }
+
+    .notification-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 35px;
+    }
+
+    .stat-card {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        background: #fff;
+        border: 1px solid #E9E2D6;
+        border-radius: 18px;
+        padding: 23px;
+        box-shadow: 0 5px 20px rgba(17,17,17,.035);
+    }
+
+    .stat-icon {
+        width: 49px;
+        height: 49px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        background: #F3EEE3;
+        color: #111;
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    .unread-stat-icon {
+        background: #FFF0E9;
+        color: #D9541E;
+    }
+
+    .stat-card span {
+        color: #77736C;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .stat-card h2 {
+        font-family: 'Manrope', sans-serif;
+        font-size: 29px;
+        font-weight: 800;
+        margin: 3px 0 0;
+        color: #111111;
+    }
+
+    .orange-text {
+        color: #D9541E !important;
+    }
+
+    .empty-notifications {
+        background: #fff;
+        border: 1px solid #E9E2D6;
+        border-radius: 22px;
+        padding: 65px 25px;
+        text-align: center;
+        box-shadow: 0 8px 30px rgba(17,17,17,.04);
+    }
+
+    .empty-icon {
+        width: 85px;
+        height: 85px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto 23px;
+        border-radius: 26px;
+        background: #F3EEE3;
+        color: #D9541E;
+        font-size: 34px;
+    }
+
+    .empty-label {
+        color: #D9541E;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 2.5px;
+    }
+
+    .empty-notifications h2 {
+        font-family: 'Manrope', sans-serif;
+        font-size: 25px;
+        font-weight: 800;
+        margin: 12px 0;
+        color: #111111;
+    }
+
+    .empty-notifications p {
+        max-width: 440px;
+        margin: 0 auto 25px;
+        color: #77736C;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .notification-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .notification-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 18px;
+        background: #fff;
+        border: 1px solid #E9E2D6;
+        border-radius: 18px;
+        padding: 23px;
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .notification-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px rgba(17,17,17,.07);
+    }
+
+    .notification-card.is-unread {
+        border-left: 4px solid #D9541E;
+        background: #FFFCF7;
+    }
+
+    .notification-card.is-read {
+        opacity: .85;
+    }
+
+    .notification-icon {
+        width: 49px;
+        height: 49px;
+        min-width: 49px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        background: #F3EEE3;
+        color: #D9541E;
+        font-size: 19px;
+    }
+
+    .notification-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .notification-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .notification-top h3 {
+        font-family: 'Manrope', sans-serif;
+        font-size: 17px;
+        font-weight: 800;
+        margin: 0 0 7px;
+        color: #111;
+    }
+
+    .notification-message {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #77736C;
+        margin: 0 0 10px;
+    }
+
+    .notification-top time {
+        white-space: nowrap;
+        color: #969087;
+        font-size: 11px;
+    }
+
+    .unread-indicator {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #D9541E;
+        margin-left: 6px;
+        vertical-align: middle;
+    }
+
+    .notification-actor {
+        color: #77736C;
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    .notification-actor i {
+        margin-right: 5px;
+    }
+
+    .notification-property {
+        display: inline-block;
+        color: #D9541E;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .notification-property:hover {
+        text-decoration: underline;
+    }
+
+    .notification-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 17px;
+    }
+
+    .notification-actions .notification-btn {
+        min-height: 34px;
+        padding: 7px 13px;
+        font-size: 11px;
+    }
+
+    @media(max-width: 700px) {
+        .stayio-notifications {
+            padding: 35px 16px 55px;
+        }
+
+        .notification-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .notification-stats {
+            gap: 10px;
+        }
+
+        .stat-card {
+            padding: 15px;
+            gap: 10px;
+        }
+
+        .stat-icon {
+            width: 39px;
+            height: 39px;
+            min-width: 39px;
+            font-size: 15px;
+        }
+
+        .stat-card span {
+            font-size: 11px;
+        }
+
+        .stat-card h2 {
+            font-size: 24px;
+        }
+
+        .notification-card {
+            padding: 16px;
+            gap: 12px;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            font-size: 16px;
+        }
+
+        .notification-top {
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .notification-top time {
+            margin-bottom: 8px;
+        }
+    }
+
+    @media(max-width: 380px) {
+        .notification-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .header-actions {
+            width: 100%;
+        }
+
+        .header-actions form {
+            flex: 1;
+        }
+
+        .header-actions button {
+            width: 100%;
+        }
+    }
+</style>
