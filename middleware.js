@@ -9,7 +9,10 @@ const Review = require("./models/review.js");
 
 module.exports.isLoggedIn = (req, res, next) => {
     if (!req.isAuthenticated || !req.isAuthenticated()) {
-        req.session.returnTo = req.originalUrl;
+        // Only remember GET pages; a POST/PATCH URL can't be revisited.
+        if (req.method === "GET") {
+            req.session.returnTo = req.originalUrl;
+        }
 
         req.flash("error", "You must be logged in to continue.");
         return res.redirect("/login");

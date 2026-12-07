@@ -1,0 +1,40 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+    .error-page {
+        max-width: 640px;
+        margin: 80px auto;
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    .error-page .error-code {
+        font-size: 96px;
+        font-weight: 800;
+        line-height: 1;
+        color: #D9541E;
+        margin-bottom: 12px;
+    }
+
+    .error-page p {
+        color: #555;
+        font-size: 18px;
+        margin-bottom: 28px;
+    }
+
+    .error-page a {
+        display: inline-block;
+        padding: 12px 26px;
+        border-radius: 999px;
+        background: #111111;
+        color: #F3EEE3;
+        text-decoration: none;
+        font-weight: 600;
+    }
+</style>
+
+<section class="error-page">
+    <div class="error-code"><%= statusCode %></div>
+    <p><%= message %></p>
+    <a href="/listings">Back to stays</a>
+</section>

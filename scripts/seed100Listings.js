@@ -3,16 +3,17 @@ require("dotenv").config();
 const mongoose = require("mongoose");
 const crypto = require("crypto");
 
-const Listing = require("./models/listing");
-const User = require("./models/user");
+const Listing = require("../models/listing");
+const User = require("../models/user");
 
 const MONGO_URI =
     process.env.ATLASDB_URL ||
     process.env.MONGODB_URI ||
     process.env.MONGO_URL ||
-    "mongodb://127.0.0.1:27017/wanderlust";
+    "mongodb://127.0.0.1:27017/stayio";
 
-const OWNER_EMAIL = "brinda@gmail.com";
+// Listings are assigned to an existing user with this email.
+const OWNER_EMAIL = process.env.SEED_OWNER_EMAIL || "host@stayio.dev";
 const TOTAL_LISTINGS = 100;
 
 // ==========================================

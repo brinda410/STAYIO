@@ -8,18 +8,9 @@ const Review = require("../models/review.js");
 
 const router = express.Router();
 
-// ======================================
-// AUTHENTICATION MIDDLEWARE
-// ======================================
+const { isLoggedIn } = require("../middleware.js");
 
-const isLoggedIn = (req, res, next) => {
-    if (!req.isAuthenticated()) {
-        req.flash("error", "Please log in first!");
-        return res.redirect("/login");
-    }
-
-    next();
-};
+const { safeReturnTo } = require("../utils/safeRedirect.js");
 
 // ======================================
 // SIGNUP GET
@@ -37,7 +28,14 @@ router.post("/signup", async (req, res, next) => {
     try {
         const { username, email, password } = req.body;
 
-        if (!username || !email || !password) {
+        if (
+            typeof username !== "string" ||
+            typeof email !== "string" ||
+            typeof password !== "string" ||
+            !username.trim() ||
+            !email.trim() ||
+            !password
+        ) {
             req.flash("error", "All fields are required!");
             return res.redirect("/signup");
         }
@@ -115,6 +113,12 @@ router.get("/login", (req, res) => {
 
 router.post(
     "/login",
+    // Passport regenerates the session on login, so keep the
+    // page the user was trying to reach before authenticating.
+    (req, res, next) => {
+        res.locals.returnTo = safeReturnTo(req.session.returnTo);
+        next();
+    },
     passport.authenticate("local", {
         failureRedirect: "/login",
         failureFlash: "Invalid username or password!"
@@ -127,7 +131,7 @@ router.post(
                 return next(err);
             }
 
-            res.redirect("/listings");
+            res.redirect(res.locals.returnTo || "/listings");
         });
     }
 );

@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const mongoose = require("mongoose");
 const path = require("path");
@@ -37,11 +39,12 @@ const LocalStrategy = require("passport-local").Strategy;
 const app = express();
 
 const MONGO_URL =
-    process.env.MONGO_URL || "mongodb://127.0.0.1:27017/wanderlust";
+    process.env.MONGO_URL || "mongodb://127.0.0.1:27017/stayio";
 
 const PORT = process.env.PORT || 8080;
 
 const isProduction = process.env.NODE_ENV === "production";
+const isTest = process.env.NODE_ENV === "test";
 
 // ============================================
 // PRODUCTION CONFIGURATION
@@ -102,27 +105,7 @@ app.use(
 // NO SQL INJECTION PROTECTION
 // ============================================
 
-const sanitizeMongoInput = (value) => {
-    if (Array.isArray(value)) {
-        return value.map(sanitizeMongoInput);
-    }
-
-    if (value && typeof value === "object") {
-        const sanitized = {};
-
-        for (const [key, item] of Object.entries(value)) {
-            if (key.startsWith("$") || key.includes(".")) {
-                continue;
-            }
-
-            sanitized[key] = sanitizeMongoInput(item);
-        }
-
-        return sanitized;
-    }
-
-    return value;
-};
+const { sanitizeMongoInput } = require("./utils/sanitize.js");
 
 app.use((req, res, next) => {
     if (req.body && typeof req.body === "object") {
@@ -156,8 +139,17 @@ app.use(cookieParser(process.env.COOKIE_SECRET || "stayio_cookie_secret"));
 // MONGODB SESSION STORE
 // ============================================
 
+// Reuse Mongoose's connection instead of opening a second pool.
 const sessionStore = MongoStore.create({
-    mongoUrl: MONGO_URL,
+    clientPromise: new Promise((resolve) => {
+        if (mongoose.connection.readyState === 1) {
+            return resolve(mongoose.connection.getClient());
+        }
+
+        mongoose.connection.once("connected", () =>
+            resolve(mongoose.connection.getClient())
+        );
+    }),
     collectionName: "sessions",
     ttl: 7 * 24 * 60 * 60,
     autoRemove: "native"
@@ -221,10 +213,8 @@ const generalLimiter = rateLimit({
     limit: 500,
     standardHeaders: "draft-8",
     legacyHeaders: false,
-    message: {
-        success: false,
-        message: "Too many requests. Please try again later."
-    }
+    skip: () => isTest,
+    message: "Too many requests. Please try again later."
 });
 
 const authLimiter = rateLimit({
@@ -233,10 +223,8 @@ const authLimiter = rateLimit({
     standardHeaders: "draft-8",
     legacyHeaders: false,
     skipSuccessfulRequests: true,
-    message: {
-        success: false,
-        message: "Too many login or registration attempts. Please try again later."
-    }
+    skip: () => isTest,
+    message: "Too many login or registration attempts. Please try again later."
 });
 
 app.use(generalLimiter);
@@ -288,10 +276,12 @@ app.use(async (req, res, next) => {
 // REQUEST LOGGER
 // ============================================
 
-app.use((req, res, next) => {
-    console.log(`${req.method} ${req.originalUrl}`);
-    next();
-});
+if (!isTest) {
+    app.use((req, res, next) => {
+        console.log(`${req.method} ${req.originalUrl}`);
+        next();
+    });
+}
 
 // ============================================
 // FAVICON
@@ -333,114 +323,18 @@ app.get("/", async (req, res, next) => {
 });
 
 // ============================================
-// COOKIE DEMO ROUTES
+// HEALTH CHECK (used by Render and uptime monitors)
 // ============================================
 
-if (!isProduction) {
+app.get("/healthz", (req, res) => {
+    const dbReady = mongoose.connection.readyState === 1;
 
-    app.get("/set-cookie", (req, res) => {
-        res.cookie("name", "STAYIO", {
-            maxAge: 900000,
-            httpOnly: true
-        });
-
-        res.send("Cookie has been set!");
+    res.status(dbReady ? 200 : 503).json({
+        status: dbReady ? "ok" : "degraded",
+        database: dbReady ? "connected" : "disconnected",
+        uptimeSeconds: Math.round(process.uptime())
     });
-
-    app.get("/get-cookie", (req, res) => {
-        res.send(req.cookies);
-    });
-
-    app.get("/clear-cookie", (req, res) => {
-        res.clearCookie("name");
-        res.send("Cookie cleared!");
-    });
-
-    // ========================================
-    // SIGNED COOKIE DEMO
-    // ========================================
-
-    app.get("/set-signed-cookie", (req, res) => {
-        res.cookie("signedName", "STAYIO", {
-            signed: true,
-            httpOnly: true
-        });
-
-        res.send("Signed cookie has been set!");
-    });
-
-    app.get("/get-signed-cookie", (req, res) => {
-        res.send(req.signedCookies);
-    });
-
-    app.get("/clear-signed-cookie", (req, res) => {
-        res.clearCookie("signedName");
-        res.send("Signed cookie cleared!");
-    });
-
-    // ========================================
-    // SESSION DEMO
-    // ========================================
-
-    app.get("/session/set", (req, res) => {
-        req.session.name = "STAYIO";
-        res.send("Session value has been set!");
-    });
-
-    app.get("/session/get", (req, res) => {
-        res.send({
-            session: req.session
-        });
-    });
-
-    app.get("/session/count", (req, res) => {
-        if (!req.session.count) {
-            req.session.count = 1;
-        } else {
-            req.session.count++;
-        }
-
-        res.send({
-            message: "Session visit count",
-            count: req.session.count
-        });
-    });
-
-    app.get("/session/profile", (req, res) => {
-        res.send({
-            sessionID: req.sessionID,
-            session: req.session
-        });
-    });
-
-    app.get("/session/destroy", (req, res) => {
-        req.session.destroy((err) => {
-            if (err) {
-                return res.status(500)
-                    .send("Unable to destroy session");
-            }
-
-            res.clearCookie("stayio.sid");
-            res.send("Session destroyed successfully!");
-        });
-    });
-
-    // ========================================
-    // FLASH DEMO
-    // ========================================
-
-    app.get("/test-flash", (req, res) => {
-        req.flash("success", "Welcome to STAYIO!");
-        res.redirect("/show-flash");
-    });
-
-    app.get("/show-flash", (req, res) => {
-        res.send({
-            success: req.flash("success"),
-            error: req.flash("error")
-        });
-    });
-}
+});
 
 // ============================================
 // APPLICATION ROUTES
@@ -486,13 +380,28 @@ app.use((err, req, res, next) => {
 
     const statusCode = err.statusCode || err.status || 500;
 
-    console.error(err);
+    // Errors can happen before the template-variable middleware runs.
+    res.locals.currentUser = res.locals.currentUser ?? req.user ?? null;
+    res.locals.success = res.locals.success ?? [];
+    res.locals.error = res.locals.error ?? [];
+    res.locals.unreadNotificationCount =
+        res.locals.unreadNotificationCount ?? 0;
 
-    res.status(statusCode).send(
-        isProduction
-            ? "Something went wrong. Please try again later."
-            : err.message || "Something went wrong!"
-    );
+    if (statusCode >= 500) {
+        console.error(err);
+    }
+
+    const message =
+        statusCode === 404
+            ? "We couldn't find that page."
+            : isProduction
+                ? "Something went wrong. Please try again later."
+                : err.message || "Something went wrong!";
+
+    res.status(statusCode).render("error", {
+        statusCode,
+        message
+    });
 });
 
 // ============================================
@@ -537,28 +446,36 @@ const completeExpiredReservations = async () => {
 // DATABASE CONNECTION AND SERVER
 // ============================================
 
-mongoose.connect(MONGO_URL)
-    .then(() => {
-        console.log("Connected to MongoDB: wanderlust");
+const start = async () => {
+    await mongoose.connect(MONGO_URL);
+    console.log(`Connected to MongoDB: ${mongoose.connection.name}`);
 
-        completeExpiredReservations();
+    completeExpiredReservations();
 
-        const reservationCompletionTimer = setInterval(() => {
-            completeExpiredReservations();
-        }, 60 * 1000);
+    const reservationCompletionTimer = setInterval(
+        completeExpiredReservations,
+        60 * 1000
+    );
 
-        reservationCompletionTimer.unref();
+    reservationCompletionTimer.unref();
 
-        app.listen(PORT, () => {
-            console.log(`STAYIO server running on port ${PORT}`);
-            console.log("Automatic reservation completion enabled.");
-            console.log("Notification support enabled.");
-            console.log("Helmet security headers enabled.");
-            console.log("Request rate limiting enabled.");
-            console.log("NoSQL input sanitization enabled.");
-        });
-    })
-    .catch((err) => {
+    return app.listen(PORT, () => {
+        console.log(`STAYIO server running on port ${PORT}`);
+    });
+};
+
+// Start the server only when run directly (`node app.js`).
+// Tests import the app without opening a port.
+if (require.main === module) {
+    start().catch((err) => {
         console.error("MongoDB connection error:", err);
         process.exit(1);
     });
+}
+
+module.exports = {
+    app,
+    start,
+    sessionStore,
+    completeExpiredReservations
+};
