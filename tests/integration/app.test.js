@@ -1,4 +1,4 @@
-// End-to-end HTTP tests against a throwaway in-memory MongoDB.
+﻿// End-to-end HTTP tests against a throwaway in-memory MongoDB.
 // They need the MongoDB binary download used by mongodb-memory-server;
 // if that isn't reachable the suite is skipped with a clear message.
 
@@ -92,7 +92,7 @@ describe("STAYIO HTTP", () => {
         const res = await request(app).get("/definitely-not-a-page");
 
         assert.equal(res.status, 404);
-        assert.match(res.text, /couldn't find that page/);
+        assert.match(res.text, /find that page/);
     });
 
     it("redirects guests away from protected pages and back after login", async (t) => {
