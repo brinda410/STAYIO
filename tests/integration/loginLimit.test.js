@@ -16,11 +16,16 @@ let User;
 let request;
 let skipReason = null;
 
+// On Render a request passes Cloudflare and an internal load balancer, whose
+// address changes between requests. Each proxy appends the address it saw.
+let hop = 0;
+const viaRender = (ip) => `${ip}, 172.68.10.1, 10.25.55.${++hop % 250}`;
+
 // Each test uses its own client IP, so their counts don't mix.
 const login = (client, ip, username, password) =>
     client
         .post("/login")
-        .set("X-Forwarded-For", ip)
+        .set("X-Forwarded-For", viaRender(ip))
         .type("form")
         .send({ username, password });
 
@@ -52,7 +57,6 @@ before(async () => {
     ({ app } = require("../../app.js"));
     User = require("../../models/user.js");
 
-    app.set("trust proxy", 1);
     await mongoose.connect(process.env.MONGO_URL);
 
     for (const username of ["victim", "attacker"]) {
@@ -94,6 +98,26 @@ describe("login rate limit", () => {
         assert.equal(blocked.status, 429);
     });
 
+    it("ignores forged X-Forwarded-For addresses", async (t) => {
+        if (skipReason) return t.skip(skipReason);
+
+        const attempt = (i) =>
+            login(request(app), `198.51.100.${i}, 203.0.113.5`, "victim", "wrong");
+
+        for (let i = 0; i < MAX_FAILURES; i++) await attempt(i);
+
+        assert.equal((await attempt(MAX_FAILURES)).status, 429);
+    });
+
+    it("does not block other visitors", async (t) => {
+        if (skipReason) return t.skip(skipReason);
+
+        await failLogins(request(app), "203.0.113.6", MAX_FAILURES + 1);
+        const other = await login(request(app), "203.0.113.7", "victim", PASSWORD);
+
+        assert.equal(other.headers.location, "/listings");
+    });
+
     it("does not count successful logins", async (t) => {
         if (skipReason) return t.skip(skipReason);
 
@@ -111,7 +135,7 @@ describe("login rate limit", () => {
         for (let i = 0; i <= MAX_FAILURES; i++) {
             const res = await request(app)
                 .post("/signup")
-                .set("X-Forwarded-For", "203.0.113.4")
+                .set("X-Forwarded-For", viaRender("203.0.113.4"))
                 .type("form")
                 .send({
                     username: `newuser${i}`,

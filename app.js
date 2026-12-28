@@ -34,6 +34,8 @@ const recentlyViewedRouter = require("./routes/recentlyViewed.js");
 const reservationRouter = require("./routes/reservation.js");
 const notificationRouter = require("./routes/notifications.js");
 
+const { TRUSTED_PROXIES } = require("./utils/trustedProxies.js");
+
 const LocalStrategy = require("passport-local").Strategy;
 
 const app = express();
@@ -52,9 +54,9 @@ const isTest = process.env.NODE_ENV === "test";
 
 app.disable("x-powered-by");
 
-if (isProduction) {
-    app.set("trust proxy", 1);
+app.set("trust proxy", TRUSTED_PROXIES);
 
+if (isProduction) {
     if (!process.env.SESSION_SECRET) {
         throw new Error(
             "SESSION_SECRET must be configured in production."
