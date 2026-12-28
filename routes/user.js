@@ -73,6 +73,8 @@ router.post("/signup", async (req, res, next) => {
                 return next(err);
             }
 
+            res.locals.authSucceeded = true;
+
             req.flash(
                 "success",
                 "Welcome to STAYIO! Your account was created successfully."
@@ -124,6 +126,8 @@ router.post(
         failureFlash: "Invalid username or password!"
     }),
     (req, res, next) => {
+        res.locals.authSucceeded = true;
+
         req.flash("success", `Welcome back, ${req.user.username}!`);
 
         req.session.save((err) => {

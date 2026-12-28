@@ -211,6 +211,7 @@ npm test
 | `tests/unit/dates.test.js` | Strict date parsing, leap years, night counts, overlap and same-day turnover |
 | `tests/unit/security.test.js` | NoSQL operator stripping, open-redirect protection |
 | `tests/integration/app.test.js` | Real HTTP requests against an in-memory MongoDB: signup/login, wrong password, NoSQL login injection, protected-page redirect and return, booking price, overlap rejection, back-to-back stays, past dates, self-booking, host-only confirmation, auto-completion, 404 page |
+| `tests/integration/loginLimit.test.js` | Blocking an IP after 15 wrong passwords, also when signed in to another account; successful logins and signups don't count |
 
 Integration tests use [`mongodb-memory-server`](https://github.com/typegoose/mongodb-memory-server), so no database setup is needed. GitHub Actions runs everything on each push.
 

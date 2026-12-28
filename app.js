@@ -223,6 +223,9 @@ const authLimiter = rateLimit({
     standardHeaders: "draft-8",
     legacyHeaders: false,
     skipSuccessfulRequests: true,
+    // Failed logins redirect (302), so the status code can't tell them
+    // from successful ones. The login and signup routes set this flag.
+    requestWasSuccessful: (req, res) => res.locals.authSucceeded === true,
     skip: () => isTest,
     message: "Too many login or registration attempts. Please try again later."
 });
